@@ -1,5 +1,5 @@
 import { DataStoreService } from '../datastore/services/datastore.service';
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataType } from '@shared/interfaces/DataType';
 import { Observable } from 'rxjs';
@@ -13,6 +13,7 @@ export interface dataKeywords {
   selector: 'app-datatype-detail',
   templateUrl: './datatype-detail.component.html',
   styleUrls: ['./datatype-detail.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DatatypeDetailComponent implements OnInit, AfterViewInit {

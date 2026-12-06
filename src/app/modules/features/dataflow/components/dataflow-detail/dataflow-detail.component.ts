@@ -1,7 +1,7 @@
 import { KeycloakClientAutheService } from '@core/guards/keycloak-client-auth.service';
 import { ActivatedRoute } from '@angular/router';
 import { map, switchMap } from 'rxjs/operators';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 
@@ -18,6 +18,7 @@ import { ToastrService } from 'ngx-toastr';
   selector: 'app-dataflow-detail',
   templateUrl: './dataflow-detail.component.html',
   styleUrls: ['./dataflow-detail.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DataflowDetailComponent implements OnInit {

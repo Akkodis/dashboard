@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 
 import { Observable } from 'rxjs';
@@ -16,6 +16,7 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
     selector: 'app-business-information',
     templateUrl: './business-information.component.html',
     styleUrls: ['./business-information.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BusinessInformationComponent implements OnInit {

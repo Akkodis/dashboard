@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 
 import { DataStoreService } from '../datastore/services/datastore.service';
 
@@ -23,6 +23,7 @@ const MOCK_ENDPOINT = 'http://localhost:3000';
     selector: 'app-monitoring',
     templateUrl: './monitoring.component.html',
     styleUrls: ['./monitoring.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MonitoringComponent implements OnInit {

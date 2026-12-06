@@ -1,10 +1,11 @@
-import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NavsearchService } from './navsearch.service';
 
 @Component({
     selector: 'app-nav-search',
     templateUrl: './nav-search.component.html',
     styleUrls: ['./nav-search.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NavSearchComponent implements OnInit {

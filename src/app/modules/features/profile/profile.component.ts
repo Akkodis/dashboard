@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { KeycloakClientAutheService } from '@core/guards/keycloak-client-auth.service';
 import { users } from '../datastore/models/users';
@@ -10,6 +10,7 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
     selector: 'app-profile',
     templateUrl: './profile.component.html',
     styleUrls: ['./profile.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProfileComponent implements OnInit {

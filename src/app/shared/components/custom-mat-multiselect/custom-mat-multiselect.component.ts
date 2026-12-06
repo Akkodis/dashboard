@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Optional, Self, OnDestroy, HostBinding, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnInit, Input, Optional, Self, OnDestroy, HostBinding, ViewChild, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, ControlValueAccessor, NgControl } from '@angular/forms';
 import { Observable, Subject } from 'rxjs';
 import { debounceTime, map, startWith, tap, takeWhile } from 'rxjs/operators';
@@ -14,6 +14,7 @@ import { MatSelect } from '@angular/material/select';
   providers: [
     { provide: MatFormFieldControl, useExisting: CustomMatMultiselectComponent }
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class CustomMatMultiselectComponent extends MatFormFieldControlBase

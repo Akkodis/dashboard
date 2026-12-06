@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { Router } from '@angular/router';
@@ -8,6 +8,7 @@ import { InputHandler } from 'concurrently';
     selector: 'app-keycloak-user-information',
     templateUrl: './keycloak-user-information.component.html',
     styleUrls: ['./keycloak-user-information.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class KeycloakUserInformationComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 export interface SubtypeImage {
   name: string;
@@ -9,6 +9,7 @@ export interface SubtypeImage {
     selector: 'app-subtype-image',
     templateUrl: './subtype-image.component.html',
     styleUrls: ['./subtype-image.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SubtypeImageComponent implements OnInit {

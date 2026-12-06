@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Sla } from '@shared/interfaces/sla';
 import { DataStoreService } from '../datastore/services/datastore.service';
@@ -7,6 +7,7 @@ import { DataStoreService } from '../datastore/services/datastore.service';
     selector: 'app-topics-list',
     templateUrl: './topics-list.component.html',
     styleUrls: ['./topics-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TopicsListComponent implements OnInit {

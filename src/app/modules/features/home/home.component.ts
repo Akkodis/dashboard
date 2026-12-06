@@ -1,5 +1,5 @@
 import { DataService } from './../subtypes/data/data.services';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { NavsearchService } from '@core/components/nav-search/navsearch.service';
 import { QuickAccessItem } from '@shared/interfaces/quick-access-item';
@@ -13,6 +13,7 @@ import { AppServiceService } from '../profile/appService/app-service.service';
     templateUrl: './home.component.html',
     styleUrls: ['./home.component.scss'],
     providers: [FilterPipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HomeComponent implements OnInit {

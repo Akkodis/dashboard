@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DataStoreService } from './services/datastore.service';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -14,6 +14,7 @@ export interface dataKeywords {
   selector: 'app-datastore',
   templateUrl: './datastore.component.html',
   styleUrls: ['./datastore.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DatastoreComponent implements OnInit, AfterViewInit {

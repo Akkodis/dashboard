@@ -1,4 +1,4 @@
-import { AfterViewChecked, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { AfterViewChecked, ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Reservation } from '@shared/interfaces/reservation';
 import { Sla } from '@shared/interfaces/sla';
 import { DataStoreService } from 'app/modules/features/datastore/services/datastore.service';
@@ -18,6 +18,7 @@ import { ToastrService } from 'ngx-toastr';
   selector: 'app-dataflow-subscription',
   templateUrl: './dataflow-subtype.component.html',
   styleUrls: ['./dataflow-subtype.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DataflowSubtypeComponent implements OnInit, AfterViewChecked {

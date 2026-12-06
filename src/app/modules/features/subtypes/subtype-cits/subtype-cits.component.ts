@@ -1,5 +1,5 @@
 import { DataStoreService } from 'app/modules/features/datastore/services/datastore.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NavsearchService } from '@core/components/nav-search/navsearch.service';
 import { QuickAccessItem } from '@shared/interfaces/quick-access-item';
@@ -12,6 +12,7 @@ import { SubtypeCits } from './interfaces/subtype-city';
     selector: 'app-subtype-cits',
     templateUrl: './subtype-cits.component.html',
     styleUrls: ['./subtype-cits.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SubtypeCitsComponent implements OnInit {

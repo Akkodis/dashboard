@@ -1,5 +1,5 @@
 import { DataService } from './../data/data.services';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NavsearchService } from '@core/components/nav-search/navsearch.service';
 import { QuickAccessItem } from '@shared/interfaces/quick-access-item';
 import { SubtypeData } from '@shared/interfaces/subtype';
@@ -10,6 +10,7 @@ import { SubtypeCits } from '../subtype-cits/interfaces/subtype-city';
     selector: 'app-subtype-app',
     templateUrl: './subtype-app.component.html',
     styleUrls: ['./subtype-app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SubtypeAppComponent implements OnInit {

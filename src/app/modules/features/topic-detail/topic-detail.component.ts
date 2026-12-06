@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from '@angular/material/dialog';
 import { DataStoreService } from '../datastore/services/datastore.service';
 import {Clipboard, ClipboardModule} from '@angular/cdk/clipboard';
@@ -12,6 +12,7 @@ import { environment } from 'environments/environment';
   selector: 'app-topic-dialog.module.ts',
   templateUrl: './topic-detail.component.html',
   styleUrls: ['./topic-detail.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogModule,
     MatIconModule,

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core'
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core'
 import { Router } from '@angular/router'
 import { KeycloakClientAutheService } from '@core/guards/keycloak-client-auth.service';
 import { ScreenService } from '@core/services/screen.service'
@@ -7,6 +7,7 @@ import { ScreenService } from '@core/services/screen.service'
     selector: 'app-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HeaderComponent implements OnInit {

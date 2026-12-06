@@ -1,5 +1,5 @@
 import { DataService } from './../data/data.services';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SubtypeData } from '@shared/interfaces/subtype';
 import { map, Observable } from 'rxjs';
 import { SubtypeVideo } from './interfaces/subType-video';
@@ -8,6 +8,7 @@ import { SubtypeVideo } from './interfaces/subType-video';
     selector: 'app-subtype-video',
     templateUrl: './subtype-video.component.html',
     styleUrls: ['./subtype-video.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SubtypeVideoComponent implements OnInit {

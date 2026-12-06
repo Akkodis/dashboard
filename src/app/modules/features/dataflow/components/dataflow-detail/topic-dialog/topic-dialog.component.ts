@@ -1,5 +1,5 @@
 import { DataStoreService } from 'app/modules/features/datastore/services/datastore.service';
-import { Component, Inject, Input, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Observable, of } from 'rxjs';
 import { Clipboard } from '@angular/cdk/clipboard';
@@ -21,6 +21,7 @@ import { MatButtonModule } from '@angular/material/button';
   templateUrl: './topic-dialog.component.html',
   styleUrls: ['./topic-dialog.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     MatCardModule,

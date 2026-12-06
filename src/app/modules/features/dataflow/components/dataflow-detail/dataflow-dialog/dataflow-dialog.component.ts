@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 
@@ -10,6 +10,7 @@ import { Reservation } from './../../../../../../shared/interfaces/reservation';
   selector: 'app-dataflow-dialog',
   templateUrl: './dataflow-dialog.component.html',
   styleUrls: ['./dataflow-dialog.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DataflowDialogComponent implements OnInit {

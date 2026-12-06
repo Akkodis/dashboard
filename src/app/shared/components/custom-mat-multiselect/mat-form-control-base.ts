@@ -1,8 +1,9 @@
-import { Input, HostBinding, OnDestroy, Component } from '@angular/core';
+import { Input, HostBinding, OnDestroy, Component, ChangeDetectionStrategy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 @Component({
     template: '',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MatFormFieldControlBase implements OnDestroy {
