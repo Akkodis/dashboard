@@ -1,6 +1,16 @@
 # 5GMETA Dashboard
 
 [![CI](https://github.com/Akkodis/dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Akkodis/dashboard/actions/workflows/ci.yml)
+[![License: EUPL 1.2](https://img.shields.io/github/license/Akkodis/dashboard)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/Akkodis/dashboard)](https://github.com/Akkodis/dashboard/commits/main)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](https://github.com/Akkodis/dashboard/pulls)
+
+[![Angular 22](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)](https://angular.dev)
+[![TypeScript 6.0](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Node 24](https://img.shields.io/badge/Node-24-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![Tested with Vitest](https://img.shields.io/badge/tested%20with-Vitest-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev)
+[![ESLint 9](https://img.shields.io/badge/lint-ESLint%209-4B32C3?logo=eslint&logoColor=white)](https://eslint.org)
+[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
 ## Overview
 
