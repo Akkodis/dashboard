@@ -1,158 +1,180 @@
-# Dashboard
+# 5GMETA Dashboard
+
+[![CI](https://github.com/Akkodis/dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Akkodis/dashboard/actions/workflows/ci.yml)
 
 ## Overview
 
-This project hosts the source code of the dashboard module of the 5GMETA platform.
+This project hosts the source code of the dashboard module of the **5GMETA platform**.
 
-The main objective of the dashboard is to provide a graphical interface to the data consumers allowing them to benefit from the 5GMETA platform features that are otherwise only accessible using API requests.
+The dashboard provides a graphical interface for data consumers, giving access to the 5GMETA platform features that are otherwise only reachable through API requests: exploring the data catalogue, subscribing to dataflows, and monitoring consumption.
 
-Its implementation is based on the Angular 22 framework.
-
-## Prerequisites
-
-To install Angular on a local system, the following requirements are needed:
-- Node.js
-    - Check the [version compatibility](https://angular.io/guide/versions).
-    - More information on installing Node.js on its [official website](https://nodejs.org/).
-- npm package manager
-    - It should be installed with Node.js by default.
-    - To verify, run `npm -v`.
-
-Versions used in dev :
-
-!["Angular versions"](misc/ng_versions.png)
+The application is built with **Angular 22** (standalone components, application builder) and **TypeScript 6**.
 
 ## Features
 
 ### Identity management
 
-The dashboard relies on the 5GMETA identity module which is based on Keycloak to authenticate users. Additionally, it uses the user management API to manage user business information.
+The dashboard relies on the 5GMETA identity module, based on **Keycloak**, to authenticate users. It also uses the user management API to manage user business information.
 
 ### Data catalogue
 
-The main objective of the data catalogue module is to allow the exploration of the referenced dataflows on the platform.
+Explore the dataflows referenced on the platform, geographically via a map and by data type/subtype.
 
-It relies on the OpenStreetMap API and the 5GMETA dataflow API.
+Relies on the OpenStreetMap API and the 5GMETA dataflow API.
 
-!["Data catalogue"](misc/data-catalogue.svg)
+![Data catalogue](misc/data-catalogue.svg)
 
 ### Subscription
 
-The subscription module groups all the features allowing the management of the subscription to the dataflows.
+Manage subscriptions to dataflows, deploy consumer instances on MECs, and manage the resulting topics.
 
-It relies on the 5GMETA dataflow API, discovery API and cloudinstance API.
+Relies on the 5GMETA dataflow API, discovery API and cloudinstance API.
 
-!["Subscription"](misc/subscription.svg)
+![Subscription](misc/subscription.svg)
 
 ### Monitoring
 
-The monitoring module is responsible of the presentation of the real-time data regarding the usage of the 5GMETA platform in particular the volume and cost of data consumption for the current user.
+Real-time view of platform usage for the current user: volume and cost of data consumption, per topic and in total.
 
-It relies on the 5GMETA platform metering features supported by Prometheus.
+Relies on the 5GMETA metering features supported by **Prometheus**.
 
-!["Subscription"](misc/monitoring.svg)
+![Monitoring](misc/monitoring.svg)
 
-## Local Setup
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Framework | Angular 22 (standalone components, lazy-loaded routes) |
+| Language | TypeScript 6 (full `strict` mode) |
+| UI | Angular Material 22, Tailwind CSS 4, SCSS |
+| Charts | Chart.js 4 + `chartjs-plugin-datasource-prometheus` |
+| Maps | Leaflet 1.9 |
+| Authentication | Keycloak (`keycloak-angular` 22 / `keycloak-js` 26) |
+| i18n | `@ngx-translate` 18 (English / French) |
+| HTTP | Angular `HttpClient` with functional interceptors (bearer token, error toasts) |
+| Tests | Vitest 5 + jsdom (via `@angular/build:unit-test`) |
+| Linting | ESLint 9 (flat config) + `angular-eslint` (TS + templates) |
+| Mock backend | json-server 0.17 |
+
+## Getting started
 
 ### Prerequisites
 
-Before starting, ensure you have:
-- Node.js (version compatible with Angular 22: Node 22.22+ or 24.15+; an `.nvmrc` is provided, run `nvm use`)
-- npm package manager
+- **Node.js** compatible with Angular 22: `^22.22.3 || ^24.15.0 || >=26`.
+  An `.nvmrc` is provided — with [nvm](https://github.com/nvm-sh/nvm) simply run:
+  ```bash
+  nvm use
+  ```
+- **npm** (ships with Node.js).
 
-### Installing Dependencies
-
-```bash
-npm install
-```
-
-### Running the Application in Development
-
-The application works with two services running in parallel:
-
-#### 1. **Start the Mock Server (optional - for local testing)**
+### Install dependencies
 
 ```bash
-npm run server
+npm ci
 ```
 
-This launches **json-server** on `http://localhost:3000` with mock routes defined in `mocks/routes-dev.json`.
+### Local identity provider (Keycloak)
 
-**Available Mock Routes:**
-- `/datatypes/:datatype/properties` → `/SubtypeCits/properties`
-- `/mec/tile/:id` → `/mec/tile?id=:id`
-- `/api/v1/query_range*` → `/prometheus-query`
-- `/user-business-info/:id` → `/user-business-info`
-- `/mec/tile` → `/mectile`
+In development the app expects Keycloak at `http://localhost:8080` (realm `5gmeta`, client `5gmeta_login` — see `src/environments/environment.ts`).
 
-#### 2. **Start the Angular Application**
+A ready-to-import realm is provided in [`keycloak/`](keycloak/README.md): install Keycloak locally and import `keycloak/realm-export.json`.
 
-In another terminal:
+### Mock backend (optional)
+
+For local development without the real platform APIs, the dev environment runs with `withMockData: true` and expects a json-server mock on `http://localhost:3000`:
+
+```bash
+npm run generate   # regenerate mocks/database.json with fake data (optional)
+npm run server     # start json-server on http://localhost:3000
+```
+
+Mock routes are defined in `mocks/routes-dev.json`:
+
+| Route | Maps to |
+|---|---|
+| `/datatypes/:datatype/properties` | `/SubtypeCits/properties` |
+| `/mec/tile/:id` | `/mec/tile?id=:id` |
+| `/api/v1/query_range*` | `/prometheus-query` |
+| `/user-business-info/:id` | `/user-business-info` |
+| `/mec/tile` | `/mectile` |
+
+> **Note:** mock mode is disabled in production builds (`withMockData: false`); the app then connects directly to the backend APIs.
+
+### Run the development server
 
 ```bash
 npm start
 ```
 
-The application will be available at `http://localhost:4200`
+The application is available at `http://localhost:4200` (with live reload).
 
-## Deployment
+## Available scripts
 
-### Development Version
+| Script | Description |
+|---|---|
+| `npm start` | Dev server on `0.0.0.0:4200` |
+| `npm run build` | Production build into `dist/fivegmeta` |
+| `npm run watch` | Development build in watch mode |
+| `npm test` | Unit tests (Vitest, watch mode) |
+| `npm run lint` | ESLint over `src` (TS + templates) |
+| `npm run server` | json-server mock backend on port 3000 |
+| `npm run generate` | Regenerate the mock database |
 
-To deploy a development version, the following commands are necessary:
+## Testing
+
+Unit tests run with **Vitest** in jsdom — no browser installation is required:
 
 ```bash
-npm install
-npm start
+npm test                    # watch mode
+npx ng test --watch=false   # single run (CI mode)
 ```
 
-Then open your browser and go to `http://localhost:4200`
+Specs live next to the code (`*.spec.ts`) and cover the API services (headers/query params), the auth service (profile caching) and the HTTP error interceptor, among others.
 
+## Project structure
 
-#### Migration — Updated Libraries
+```
+src/
+├── app/
+│   ├── core/                  # layout (header/sidebar/footer), Keycloak auth,
+│   │                          # guards, interceptors, core services
+│   ├── shared/                # reusable components, pipes, interfaces, utilities
+│   ├── modules/
+│   │   ├── directives/        # responsive structural directives
+│   │   └── features/          # lazy-loaded features: home, datastore (catalogue),
+│   │                          # dataflow, monitoring, profile, subtypes, topics…
+│   ├── app.component.*        # root component
+│   └── app-routing.module.ts  # route definitions (loadComponent + auth guard)
+├── assets/                    # i18n (en/fr), icons, images, runtime config.json
+├── environments/              # compile-time defaults (dev / prod)
+├── styles/                    # global SCSS, Tailwind entry point
+└── main.ts                    # bootstrapApplication + providers
+mocks/                         # json-server database, routes, data generator
+keycloak/                      # local Keycloak realm export
+```
 
-| Package                             | Before     | After      |
-|-------------------------------------|------------|------------|
-| `@angular/animations`               | `^19.2.18` | `^20.2.10` |
-| `@angular/cdk`                      | `^19.2.18` | `^20.2.10` |
-| `@angular/common`                   | `^19.x`    | `^20.2.10` |
-| `@angular/compiler`                 | `^19.x`    | `^20.2.10` |
-| `@angular/core`                     | `^19.x`    | `^20.2.10` |
-| `@angular/forms`                    | `^19.x`    | `^20.2.10` |
-| `@angular/google-maps`              | `^19.2.18` | `^20.2.10` |
-| `@angular/material`                 | `^19.2.18` | `^20.2.10` |
-| `@angular/platform-browser`         | `^19.x`    | `^20.2.10` |
-| `@angular/platform-browser-dynamic` | `^19.x`    | `^20.2.10` |
-| `@angular/router`                   | `^19.x`    | `^20.2.10` |
-| `@angular-devkit/build-angular`     | `^19.2.18` | `^20.2.10` |
-| `@angular/cli`                      | `^19.x`    | `^20.2.10` |
-| `@angular/compiler-cli`             | `^19.x`    | `^20.2.10` |
-| `@angular/localize`                 | `^19.x`    | `^20.2.10` |
-| `keycloak-angular`                  | `^19.0.2`  | `^20.0.0`  |
-| `keycloak-js`                       | `^19.0.3`  | `^20.0.0`  |
-| `ngx-toastr`                        | `^15.2.2`  | `^19.0.0`  |
-| `ngx-ui-loader`                     | `^13.0.0`  | `^19.0.0`  |
-| `xng-breadcrumb`                    | `^13.0.0`  | `^14.0.0`  |
-| `angular-confirmation-popover`      | `^6.0.0`   | `^7.0.0`   |
+## Build & deployment
 
-### Production Version
+### Production build
 
-To deploy in production mode, the following steps need to be followed:
-- Build the application
-    - `npm run build`
-    - A `dist` directory should be generated
-- Deploy the application
-    - Serve the `dist` folder content with a production web server
-    - Precise instructions depend on the chosen web server
-- Configure fallback to `index.html`
-    - The procedure is dependent on the chosen web server, but examples of configuration are provided on the [official Angular website](https://angular.io/guide/deployment).
-- Start the web server
+```bash
+npm run build
+```
 
-> **Important:** Mock routes are disabled in production. The application will connect directly to the backend APIs.
+The output is written to `dist/fivegmeta`. Serve it with any production web server, configured with an **SPA fallback to `index.html`** (see the [Angular deployment guide](https://angular.dev/guide/deployment)). A ready-to-use nginx configuration is provided in [`nginx.conf`](nginx.conf).
+
+### Docker
+
+```bash
+docker build -t fivegmeta-dashboard .
+docker run -p 80:80 fivegmeta-dashboard
+```
+
+The image builds with `npm ci` from the committed lockfile (pinned Node 24) and serves the app with nginx: SPA fallback, security headers, immutable caching for hashed assets and `no-store` for `index.html`/runtime config.
 
 ### Runtime configuration
 
-Backend URLs and Keycloak settings can be overridden **at runtime** without rebuilding: the application loads `assets/config.json` at startup and merges it over the compiled defaults. The shipped file is empty (`{}`), so compiled environment values apply unless overridden.
+Backend URLs and Keycloak settings can be overridden **at runtime without rebuilding**: at startup the application loads `assets/config.json` and merges it over the compiled environment defaults. The shipped file is empty (`{}`), so the compiled values apply unless overridden.
 
 Example `config.json` for a deployment:
 
@@ -175,17 +197,24 @@ Example `config.json` for a deployment:
 With Docker, mount it over the shipped file:
 
 ```bash
-docker run -p 80:80 -v /path/to/config.json:/usr/share/nginx/html/assets/config.json:ro fivegmeta-dashboard
+docker run -p 80:80 \
+  -v /path/to/config.json:/usr/share/nginx/html/assets/config.json:ro \
+  fivegmeta-dashboard
 ```
 
-### Docker deployment
+Configuration precedence: **runtime `config.json`** → compile-time environment (`environment.prod.ts` in production builds, `environment.ts` otherwise).
 
-```bash
-docker build -t fivegmeta-dashboard .
-docker run -p 80:80 fivegmeta-dashboard
-```
+> **Important:** the Prometheus endpoint must be served over **HTTPS** when the dashboard itself is served over HTTPS, otherwise browsers block the requests as mixed content. Set `backendUrl.apiPrometheus` accordingly in the runtime config.
 
-The image builds with `npm ci` from the committed lockfile and serves the app with nginx (SPA fallback, security headers and cache rules are configured in `nginx.conf`).
+## Continuous integration
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `main` and on pull requests:
+
+1. `npm ci`
+2. `npm run lint`
+3. `npm run build` (production)
+4. `npx ng test --watch=false` (Vitest)
+5. `npm audit --omit=dev --audit-level=high`
 
 ## Authors
 
