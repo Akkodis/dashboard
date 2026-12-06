@@ -139,7 +139,7 @@ Then open your browser and go to `http://localhost:4200`
 
 To deploy in production mode, the following steps need to be followed:
 - Build the application
-    - `npm build`
+    - `npm run build`
     - A `dist` directory should be generated
 - Deploy the application
     - Serve the `dist` folder content with a production web server
@@ -149,6 +149,43 @@ To deploy in production mode, the following steps need to be followed:
 - Start the web server
 
 > **Important:** Mock routes are disabled in production. The application will connect directly to the backend APIs.
+
+### Runtime configuration
+
+Backend URLs and Keycloak settings can be overridden **at runtime** without rebuilding: the application loads `assets/config.json` at startup and merges it over the compiled defaults. The shipped file is empty (`{}`), so compiled environment values apply unless overridden.
+
+Example `config.json` for a deployment:
+
+```json
+{
+  "backendUrl": {
+    "apiMonitoring": "https://my-platform.example.org/grafana/",
+    "apiDataStore": "https://my-platform.example.org",
+    "apiPrometheus": "https://prometheus.my-platform.example.org"
+  },
+  "auth": {
+    "domain": "https://my-platform.example.org/identity/",
+    "clientId": "5gmeta_login",
+    "realm": "5gmeta"
+  },
+  "withMockData": false
+}
+```
+
+With Docker, mount it over the shipped file:
+
+```bash
+docker run -p 80:80 -v /path/to/config.json:/usr/share/nginx/html/assets/config.json:ro fivegmeta-dashboard
+```
+
+### Docker deployment
+
+```bash
+docker build -t fivegmeta-dashboard .
+docker run -p 80:80 fivegmeta-dashboard
+```
+
+The image builds with `npm ci` from the committed lockfile and serves the app with nginx (SPA fallback, security headers and cache rules are configured in `nginx.conf`).
 
 ## Authors
 

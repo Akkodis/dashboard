@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.github
+.angular
+coverage
+out-tsc
+*.log
+.vscode
+.idea
+miscelania
+keycloak
+.dockerignore

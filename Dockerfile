@@ -1,28 +1,23 @@
 ### STAGE 1: Compile and build angular codebase ###
-
-# Use official node image as the base image
-FROM node:24.9 AS build
-# Set the working directory
+FROM node:24.23.0-alpine AS build
 WORKDIR /usr/local/app
-# Add the source code to app
+
+# Install dependencies first so Docker can cache this layer
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+# Build the application
 COPY . .
-RUN npm install domhandler
-RUN npm install keycloak-js
-# Install all dependencies
-RUN npm install
-# Generate the build of the application
 RUN npm run build
 
 ### STAGE 2: Serve app with nginx server ###
+FROM nginx:1.31-alpine
 
-# Use official nginx image as the base image
-FROM nginx:latest
 # Copy the build output to replace the default nginx contents
 COPY --from=build /usr/local/app/dist/fivegmeta /usr/share/nginx/html
 
 # Copy nginx configuration
-COPY ./nginx.conf   /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Expose port 80
 EXPOSE 80
-
