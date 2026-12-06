@@ -6,7 +6,7 @@ This project hosts the source code of the dashboard module of the 5GMETA platfor
 
 The main objective of the dashboard is to provide a graphical interface to the data consumers allowing them to benefit from the 5GMETA platform features that are otherwise only accessible using API requests.
 
-Its implementation is based on the Angular 20 framework.
+Its implementation is based on the Angular 22 framework.
 
 ## Prerequisites
 
@@ -57,7 +57,7 @@ It relies on the 5GMETA platform metering features supported by Prometheus.
 ### Prerequisites
 
 Before starting, ensure you have:
-- Node.js (version compatible with Angular 20)
+- Node.js (version compatible with Angular 22: Node 22.22+ or 24.15+; an `.nvmrc` is provided, run `nvm use`)
 - npm package manager
 
 ### Installing Dependencies
