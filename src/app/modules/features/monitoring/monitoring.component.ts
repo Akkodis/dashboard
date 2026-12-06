@@ -7,12 +7,18 @@ import { Chart, ChartTypeRegistry } from 'chart.js/auto';
 import 'chartjs-adapter-date-fns';
 import ChartDatasourcePrometheusPlugin from 'chartjs-plugin-datasource-prometheus';
 import { KeycloakClientAutheService } from '@core/guards/keycloak-client-auth.service';
-import { MatTabChangeEvent } from '@angular/material/tabs';
+import { MatTabChangeEvent, MatTabGroup, MatTab } from '@angular/material/tabs';
 import { MonitoringService } from './services/monitoring.service';
 import { getElapsedDaysOfCurrentMonth } from '@core/utils';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { environment } from 'environments/environment';
+import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
+import { MatLabel, MatFormField } from '@angular/material/form-field';
+import { MatSelect } from '@angular/material/select';
+import { FormsModule } from '@angular/forms';
+import { MatOption } from '@angular/material/autocomplete';
+import { DecimalPipe } from '@angular/common';
 
 Chart.register(ChartDatasourcePrometheusPlugin);
 
@@ -28,7 +34,7 @@ const SUBTAB_ACCUMULATED_COST = 1;
     selector: 'app-monitoring',
     templateUrl: './monitoring.component.html',
     styleUrls: ['./monitoring.component.scss'],
-    standalone: false
+    imports: [MatTabGroup, MatTab, MatCard, MatCardTitle, MatCardContent, MatLabel, MatFormField, MatSelect, FormsModule, MatOption, DecimalPipe]
 })
 export class MonitoringComponent implements OnInit, OnDestroy {
   @ViewChild('dataVolumeCanvas') dataVolumeCanvas?: ElementRef<HTMLCanvasElement>;

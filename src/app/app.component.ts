@@ -2,13 +2,17 @@ import { Component, ChangeDetectionStrategy } from '@angular/core'
 import { MatIconRegistry } from '@angular/material/icon'
 import { DomSanitizer } from '@angular/platform-browser'
 import { TranslateService } from '@ngx-translate/core'
+import { HeaderComponent } from './core/components/header/header.component';
+import { SidebarComponent } from './core/components/sidebar/sidebar.component';
+import { FooterComponent } from './core/components/footer/footer.component';
+import { NgxUiLoaderModule } from 'ngx-ui-loader';
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [HeaderComponent, SidebarComponent, FooterComponent, NgxUiLoaderModule]
 })
 export class AppComponent {
   title = 'fivegmeta';

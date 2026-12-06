@@ -4,8 +4,7 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
     selector: 'app-subtype-audio',
     templateUrl: './subtype-audio.component.html',
     styleUrls: ['./subtype-audio.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class SubtypeAudioComponent implements OnInit {
   constructor() {}

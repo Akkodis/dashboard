@@ -1,11 +1,12 @@
 import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef, MatDialogClose } from '@angular/material/dialog';
+import { MatButton } from '@angular/material/button';
 @Component({
-  selector: 'app-mat-confirm-dialog',
-  templateUrl: './mat-confirm-dialog.component.html',
-  styleUrls: ['./mat-confirm-dialog.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-mat-confirm-dialog',
+    templateUrl: './mat-confirm-dialog.component.html',
+    styleUrls: ['./mat-confirm-dialog.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatButton, MatDialogClose]
 })
 
 export class MatConfirmDialogComponent {

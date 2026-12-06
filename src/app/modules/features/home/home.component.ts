@@ -1,7 +1,7 @@
 import { DataService } from './../subtypes/data/data.services';
 import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { NavsearchService } from '@core/components/nav-search/navsearch.service';
 import { KeycloakClientAutheService } from '@core/guards/keycloak-client-auth.service';
 import { QuickAccessItem } from '@shared/interfaces/quick-access-item';
@@ -9,6 +9,13 @@ import { SubtypeData } from '@shared/interfaces/subtype';
 import { FilterPipe } from '@shared/pipes/filter.pipe';
 import { map, Observable } from 'rxjs';
 import { AppServiceService } from '../profile/appService/app-service.service';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatMenu, MatMenuItem } from '@angular/material/menu';
+import { MatDivider } from '@angular/material/list';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-home',
@@ -16,7 +23,7 @@ import { AppServiceService } from '../profile/appService/app-service.service';
     styleUrls: ['./home.component.scss'],
     providers: [FilterPipe],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatProgressSpinner, MatToolbar, MatButton, RouterLink, MatIcon, MatMenu, MatMenuItem, MatDivider, AsyncPipe]
 })
 export class HomeComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);

@@ -3,13 +3,18 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SubtypeData } from '@shared/interfaces/subtype';
 import { map, Observable } from 'rxjs';
 import { SubtypeVideo } from './interfaces/subType-video';
+import { MatCard, MatCardTitleGroup, MatCardTitle, MatCardSubtitle, MatCardXlImage, MatCardContent, MatCardActions } from '@angular/material/card';
+import { NgClass, AsyncPipe } from '@angular/common';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatTooltip } from '@angular/material/tooltip';
 
 @Component({
     selector: 'app-subtype-video',
     templateUrl: './subtype-video.component.html',
     styleUrls: ['./subtype-video.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatCard, NgClass, MatCardTitleGroup, MatCardTitle, MatCardSubtitle, MatCardXlImage, MatCardContent, MatCardActions, MatButton, MatIcon, MatTooltip, AsyncPipe]
 })
 export class SubtypeVideoComponent implements OnInit {
   selected!: SubtypeVideo;

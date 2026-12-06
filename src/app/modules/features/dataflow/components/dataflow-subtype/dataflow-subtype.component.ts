@@ -13,13 +13,19 @@ import { Clipboard } from '@angular/cdk/clipboard';
 import { BreadcrumbService } from 'xng-breadcrumb';
 import { DialogService } from '@core/services/dialog.service';
 import { ToastrService } from 'ngx-toastr';
+import { ScreenLargeDirective } from '../../../../directives/screen-large.directive';
+import { MatCard, MatCardHeader, MatCardTitle, MatCardActions } from '@angular/material/card';
+import { NgClass, AsyncPipe } from '@angular/common';
+import { MatList, MatListItem, MatListItemIcon, MatListItemTitle, MatListItemLine } from '@angular/material/list';
+import { MatIcon } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-  selector: 'app-dataflow-subscription',
-  templateUrl: './dataflow-subtype.component.html',
-  styleUrls: ['./dataflow-subtype.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-dataflow-subscription',
+    templateUrl: './dataflow-subtype.component.html',
+    styleUrls: ['./dataflow-subtype.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [ScreenLargeDirective, MatCard, MatCardHeader, MatCardTitle, NgClass, MatList, MatListItem, MatIcon, MatListItemIcon, MatListItemTitle, MatListItemLine, MatCardActions, MatButton, AsyncPipe]
 })
 export class DataflowSubtypeComponent implements OnInit, AfterViewChecked {
   dataflowIDs$!: Observable<number[]>;

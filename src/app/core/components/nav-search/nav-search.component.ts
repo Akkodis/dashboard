@@ -1,12 +1,18 @@
 import { Component, ElementRef, HostListener, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NavsearchService } from './navsearch.service';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatFormField } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-nav-search',
     templateUrl: './nav-search.component.html',
     styleUrls: ['./nav-search.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatButton, MatIcon, MatFormField, MatInput, FormsModule, MatIconButton]
 })
 export class NavSearchComponent implements OnInit {
   @ViewChild('searchbar') searchbar!: ElementRef;

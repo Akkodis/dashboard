@@ -11,11 +11,10 @@ export interface dataKeywords {
 }
 
 @Component({
-  selector: 'app-datastore',
-  templateUrl: './datastore.component.html',
-  styleUrls: ['./datastore.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-datastore',
+    templateUrl: './datastore.component.html',
+    styleUrls: ['./datastore.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class DatastoreComponent implements OnInit, AfterViewInit {
   dataTile$!: Observable<string[]>;

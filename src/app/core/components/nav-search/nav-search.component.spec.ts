@@ -10,9 +10,9 @@ describe('NavSearchComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [NavSearchComponent],
-      schemas: [NO_ERRORS_SCHEMA]
-    })
+    imports: [NavSearchComponent],
+    schemas: [NO_ERRORS_SCHEMA]
+})
       .compileComponents();
   });
 

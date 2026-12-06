@@ -12,7 +12,7 @@ const routes: Routes = [
   },
   {
     path: 'home',
-    loadChildren: () => import('./modules/features/home/home.module').then(m => m.HomeModule),
+    loadComponent: () => import('./modules/features/home/home.component').then(m => m.HomeComponent),
     data:
       {
         title: '',
@@ -21,7 +21,7 @@ const routes: Routes = [
   },
   {
     path: 'datacatalogue',
-    loadChildren: () => import('./modules/features/datastore/datastore.module').then(m => m.DatastoreModule),
+    loadComponent: () => import('./modules/features/datastore/datastore.component').then(m => m.DatastoreComponent),
     canActivate: [KeycloakClientAuthGuard],
     data:
     {
@@ -31,7 +31,7 @@ const routes: Routes = [
   },
   {
     path: 'tile/:tile',
-    loadChildren: () => import('./modules/features/datatype-detail/datatype-detail.module').then(m => m.DatatypeDetailModule),
+    loadComponent: () => import('./modules/features/datatype-detail/datatype-detail.component').then(m => m.DatatypeDetailComponent),
     canActivate: [KeycloakClientAuthGuard],
     data:
     {
@@ -45,7 +45,7 @@ const routes: Routes = [
   },
   {
     path: 'monitoring',
-    loadChildren: () => import('./modules/features/monitoring/monitoring.module').then(m => m.MonitoringModule),
+    loadComponent: () => import('./modules/features/monitoring/monitoring.component').then(m => m.MonitoringComponent),
     canActivate: [KeycloakClientAuthGuard],
     data:
     {
@@ -55,11 +55,14 @@ const routes: Routes = [
         { label: 'Monitoring', url: '' },
         { label: 'TopicMonitoring', url: '/topic/:topic' },
       ]
-    }
+    },
+    children: [
+      { path: 'topic/:id', loadComponent: () => import('./modules/features/monitoring/monitoring.component').then(m => m.MonitoringComponent) }
+    ]
   },
   {
     path: 'monitoring/:id',
-    loadChildren: () => import('./modules/features/monitoring/monitoring.module').then(m => m.MonitoringModule),
+    loadComponent: () => import('./modules/features/monitoring/monitoring.component').then(m => m.MonitoringComponent),
     canActivate: [KeycloakClientAuthGuard],
     data:
     {
@@ -72,7 +75,7 @@ const routes: Routes = [
   },
   {
     path: 'manage-subscription',
-    loadChildren: () => import('./modules/features/manage-subscription/manage-subscription.module').then(m => m.ManageSubscriptionModule),
+    loadComponent: () => import('./modules/features/manage-subscription/manage-subscription.component').then(m => m.ManageSubscriptionComponent),
     canActivate: [KeycloakClientAuthGuard],
     data:
     {
@@ -85,42 +88,45 @@ const routes: Routes = [
   },
   {
     path: 'profile',
-    loadChildren: () => import('./modules/features/profile/profile.module').then(m => m.ProfileModule),
-    canActivate: [KeycloakClientAuthGuard]
+    loadComponent: () => import('./modules/features/profile/profile.component').then(m => m.ProfileComponent),
+    canActivate: [KeycloakClientAuthGuard],
+    children: [
+      { path: 'business-info', loadComponent: () => import('./modules/features/profile/business-information/business-information.component').then(m => m.BusinessInformationComponent) }
+    ]
   },
   {
     path: 'SubtypeCits',
-    loadChildren: () => import('./modules/features/subtypes/subtype-cits/subtype-cits.module').then(m => m.SubtypeCitsModule),
+    loadComponent: () => import('./modules/features/subtypes/subtype-cits/subtype-cits.component').then(m => m.SubtypeCitsComponent),
     canActivate: [KeycloakClientAuthGuard]
   },
   {
     path: 'SubtypeApp',
-    loadChildren: () => import('./modules/features/subtypes/subtype-app/subtype-app.module').then(m => m.SubtypeAppModule),
+    loadComponent: () => import('./modules/features/subtypes/subtype-app/subtype-app.component').then(m => m.SubtypeAppComponent),
     canActivate: [KeycloakClientAuthGuard]
   },
   {
     path: 'Subtypeaudio',
-    loadChildren: () => import('./modules/features/subtypes/subtype-audio/subtype-audio.module').then(m => m.SubtypeAudioModule),
+    loadComponent: () => import('./modules/features/subtypes/subtype-audio/subtype-audio.component').then(m => m.SubtypeAudioComponent),
     canActivate: [KeycloakClientAuthGuard]
   },
   {
     path: 'Subtypevideo',
-    loadChildren: () => import('./modules/features/subtypes/subtype-video/subtype-video.module').then(m => m.SubtypeVideoModule),
+    loadComponent: () => import('./modules/features/subtypes/subtype-video/subtype-video.component').then(m => m.SubtypeVideoComponent),
     canActivate: [KeycloakClientAuthGuard]
   },
   {
     path: 'Subtypeimage',
-    loadChildren: () => import('./modules/features/subtypes/subtype-image/subtype-image.module').then(m => m.SubtypeImageModule),
+    loadComponent: () => import('./modules/features/subtypes/subtype-image/subtype-image.component').then(m => m.SubtypeImageComponent),
     canActivate: [KeycloakClientAuthGuard]
   },
   {
     path: 'Subtypetext',
-    loadChildren: () => import('./modules/features/subtypes/subtype-text/subtype-text.module').then(m => m.SubtypeTextModule),
+    loadComponent: () => import('./modules/features/subtypes/subtype-text/subtype-text.component').then(m => m.SubtypeTextComponent),
     canActivate: [KeycloakClientAuthGuard]
   },
   {
     path: 'tile/:tile/datatype/:datatype',
-    loadChildren: () => import('./modules/features/dataflow/components/dataflow.module').then(m => m.DataFlowModule),
+    loadComponent: () => import('./modules/features/dataflow/components/dataflow.component').then(m => m.DataFlowComponent),
     canActivate: [KeycloakClientAuthGuard],
     data:
     {
@@ -131,11 +137,14 @@ const routes: Routes = [
         { label: 'Datatype', url: '/tile/:tile' },
         { label: 'Subtype', url: '' }
       ]
-    }
+    },
+    children: [
+      { path: 'detail', loadComponent: () => import('./modules/features/dataflow/components/dataflow-detail/dataflow-detail.component').then(m => m.DataflowDetailComponent) }
+    ]
   },
   {
     path: 'tile/:tile/datatype/:datatype/dataflow/:subtype/:idMec',
-    loadChildren: () => import('./modules/features/dataflow/components/dataflow-subtype/dataflow-subtype.module').then(m => m.DataflowSubtypeModule),
+    loadComponent: () => import('./modules/features/dataflow/components/dataflow-subtype/dataflow-subtype.component').then(m => m.DataflowSubtypeComponent),
     canActivate: [KeycloakClientAuthGuard],
     data:
     {
@@ -151,7 +160,7 @@ const routes: Routes = [
   },
   {
     path: 'tile/:tile/datatype/:datatype/dataflow/:subtype/:idMec/detail/:id',
-    loadChildren: () => import('./modules/features/dataflow/components/dataflow-detail/dataflow-detail.module').then(m => m.DataflowDetailModule),
+    loadComponent: () => import('./modules/features/dataflow/components/dataflow-detail/dataflow-detail.component').then(m => m.DataflowDetailComponent),
     canActivate: [KeycloakClientAuthGuard],
     data:
     {
@@ -168,7 +177,7 @@ const routes: Routes = [
   },
   {
     path: 'topics',
-    loadChildren: () => import('./modules/features/topics-list/topics-list.component.module').then(m => m.TopicsListModule),
+    loadComponent: () => import('./modules/features/topics-list/topics-list.component').then(m => m.TopicsListComponent),
     canActivate: [KeycloakClientAuthGuard]
   },
   {

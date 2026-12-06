@@ -8,11 +8,11 @@
 
   <!-- Selected options chips display -->
   <mat-select-trigger>
-    <mat-chip-list>
+    <mat-chip-set>
 
       @for (selected of valueControl.value; track selected) {
         <mat-chip style="background-color: bisque;min-height: 14px;" disableRipple
-          [selectable]="true" [removable]="true"
+          [removable]="true"
           (removed)="removeOption(selected)">
           {{ selected.label }}
           <i class="multiselect-chip-remove" matChipRemove matRipple></i>
@@ -21,7 +21,7 @@
 
 
 
-    </mat-chip-list>
+    </mat-chip-set>
   </mat-select-trigger>
 
   <!-- All options -->

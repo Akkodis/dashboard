@@ -5,8 +5,7 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core'
     selector: 'app-main-layout',
     templateUrl: './main-layout.component.html',
     styleUrls: ['./main-layout.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class MainLayoutComponent implements OnInit {
   constructor () { }

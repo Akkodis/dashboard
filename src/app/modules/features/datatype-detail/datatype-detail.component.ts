@@ -3,6 +3,11 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataType } from '@shared/interfaces/DataType';
 import { Observable } from 'rxjs';
+import { ScreenLargeDirective } from '../../directives/screen-large.directive';
+import { MatCard, MatCardHeader, MatCardTitle } from '@angular/material/card';
+import { NgClass, AsyncPipe, UpperCasePipe } from '@angular/common';
+import { MatList, MatListItem, MatListItemTitle } from '@angular/material/list';
+import { MatIcon } from '@angular/material/icon';
 
 export interface dataKeywords {
   keyword: string;
@@ -10,11 +15,11 @@ export interface dataKeywords {
 }
 
 @Component({
-  selector: 'app-datatype-detail',
-  templateUrl: './datatype-detail.component.html',
-  styleUrls: ['./datatype-detail.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-datatype-detail',
+    templateUrl: './datatype-detail.component.html',
+    styleUrls: ['./datatype-detail.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [ScreenLargeDirective, MatCard, MatCardHeader, MatCardTitle, NgClass, MatList, MatListItem, MatIcon, MatListItemTitle, AsyncPipe, UpperCasePipe]
 })
 export class DatatypeDetailComponent implements OnInit {
   showMyContainer: boolean = true;

@@ -1,21 +1,27 @@
 import { Component, OnInit, Input, Optional, Self, OnDestroy, HostBinding, ViewChild, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, ControlValueAccessor, NgControl } from '@angular/forms';
+import { FormControl, ControlValueAccessor, NgControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Observable, Subject } from 'rxjs';
 import { debounceTime, map, startWith, tap, takeWhile } from 'rxjs/operators';
 
 import { MatFormFieldControlBase } from './mat-form-control-base';
 import { Option } from '../../interfaces/Option';
 import { MatFormFieldControl } from '@angular/material/form-field';
-import { MatSelect } from '@angular/material/select';
+import { MatSelect, MatSelectTrigger } from '@angular/material/select';
+import { MatInput } from '@angular/material/input';
+import { MatChip, MatChipRemove, MatChipSet } from '@angular/material/chips';
+import { MatRipple } from '@angular/material/core';
+import { MatCheckbox } from '@angular/material/checkbox';
+import { MatOption } from '@angular/material/autocomplete';
+import { AsyncPipe } from '@angular/common';
 @Component({
-  selector: 'app-custom-mat-multiselect',
-  templateUrl: './custom-mat-multiselect.component.html',
-  styleUrls: ['./custom-mat-multiselect.component.scss'],
-  providers: [
-    { provide: MatFormFieldControl, useExisting: CustomMatMultiselectComponent }
-  ],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-custom-mat-multiselect',
+    templateUrl: './custom-mat-multiselect.component.html',
+    styleUrls: ['./custom-mat-multiselect.component.scss'],
+    providers: [
+        { provide: MatFormFieldControl, useExisting: CustomMatMultiselectComponent }
+    ],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatSelect, FormsModule, ReactiveFormsModule, MatInput, MatSelectTrigger, MatChip, MatChipRemove, MatChipSet, MatRipple, MatCheckbox, MatOption, AsyncPipe]
 })
 export class CustomMatMultiselectComponent extends MatFormFieldControlBase
   implements MatFormFieldControl<Option[]>, ControlValueAccessor, OnInit, OnDestroy, AfterViewInit {

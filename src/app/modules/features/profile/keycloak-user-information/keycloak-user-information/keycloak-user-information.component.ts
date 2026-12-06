@@ -1,14 +1,17 @@
 import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { Router } from '@angular/router';
+import { MatCard, MatCardContent } from '@angular/material/card';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
 
 @Component({
     selector: 'app-keycloak-user-information',
     templateUrl: './keycloak-user-information.component.html',
     styleUrls: ['./keycloak-user-information.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatCard, FormsModule, ReactiveFormsModule, MatCardContent, MatFormField, MatLabel, MatInput]
 })
 export class KeycloakUserInformationComponent implements OnInit {
   @Input() userName!: string;

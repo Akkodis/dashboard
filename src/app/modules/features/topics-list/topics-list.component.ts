@@ -2,13 +2,16 @@ import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/cor
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Sla } from '@shared/interfaces/sla';
 import { DataStoreService } from '../datastore/services/datastore.service';
+import { ScreenLargeDirective } from '../../directives/screen-large.directive';
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
     selector: 'app-topics-list',
     templateUrl: './topics-list.component.html',
     styleUrls: ['./topics-list.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ScreenLargeDirective, MatIconButton, MatIcon]
 })
 export class TopicsListComponent implements OnInit {
 

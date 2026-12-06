@@ -1,15 +1,8 @@
 <div class="container-custom flex flex-col">
-  @if (false) {
-    <div class="container-custom">
-      <app-loading></app-loading>
-    </div>
-  } @else {
-    <app-header (toggleMenu)="toggleMenu()"></app-header>
-    <div class="flex-1">
-      <app-sidebar (toggleMenu)="toggleMenu()" [isExpanded]="isExpanded"></app-sidebar>
-    </div>
-    <app-footer class="footer"></app-footer>
-  }
+  <app-header (toggleMenu)="toggleMenu()"></app-header>
+  <div class="flex-1">
+    <app-sidebar (toggleMenu)="toggleMenu()" [isExpanded]="isExpanded"></app-sidebar>
+  </div>
+  <app-footer class="footer"></app-footer>
 </div>
-<!-- <ng-confirm></ng-confirm> -->
 <ngx-ui-loader></ngx-ui-loader>

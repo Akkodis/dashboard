@@ -5,13 +5,16 @@ import { users } from '../datastore/models/users';
 import { AppServiceService } from './appService/app-service.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { MatToolbar, MatToolbarRow } from '@angular/material/toolbar';
+import { KeycloakUserInformationComponent } from './keycloak-user-information/keycloak-user-information/keycloak-user-information.component';
+import { BusinessInformationComponent } from './business-information/business-information.component';
 
 @Component({
     selector: 'app-profile',
     templateUrl: './profile.component.html',
     styleUrls: ['./profile.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatToolbarRow, KeycloakUserInformationComponent, BusinessInformationComponent]
 })
 export class ProfileComponent implements OnInit {
   @ViewChild('productsForm') from!: NgForm;

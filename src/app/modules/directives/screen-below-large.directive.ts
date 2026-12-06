@@ -3,10 +3,7 @@ import { Directive, Input, OnDestroy, TemplateRef, ViewContainerRef } from '@ang
 import { ScreenService } from '@core/services/screen.service';
 import { Subscription } from 'rxjs';
 
-@Directive({
-    selector: '[appScreenBelowLarge]',
-    standalone: false
-})
+@Directive({ selector: '[appScreenBelowLarge]' })
 export class ScreenBelowLargeDirective implements OnDestroy {
   private hasView = false;
   private screenSubscription: Subscription;

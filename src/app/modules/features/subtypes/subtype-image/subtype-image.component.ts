@@ -1,4 +1,9 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { MatCard, MatCardTitleGroup, MatCardTitle, MatCardSubtitle, MatCardXlImage, MatCardContent, MatCardActions } from '@angular/material/card';
+import { NgClass } from '@angular/common';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatTooltip } from '@angular/material/tooltip';
 
 export interface SubtypeImage {
   name: string;
@@ -10,7 +15,7 @@ export interface SubtypeImage {
     templateUrl: './subtype-image.component.html',
     styleUrls: ['./subtype-image.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatCard, NgClass, MatCardTitleGroup, MatCardTitle, MatCardSubtitle, MatCardXlImage, MatCardContent, MatCardActions, MatButton, MatIcon, MatTooltip]
 })
 export class SubtypeImageComponent implements OnInit {
   selected!: SubtypeImage;

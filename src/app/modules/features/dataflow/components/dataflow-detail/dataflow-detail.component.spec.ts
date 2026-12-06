@@ -16,49 +16,49 @@ describe('DataflowDetailComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [DataflowDetailComponent],
-      providers: [
+    imports: [DataflowDetailComponent],
+    providers: [
         {
-          provide: ActivatedRoute,
-          useValue: {
-            snapshot: { paramMap: convertToParamMap({}) },
-            paramMap: of(convertToParamMap({}))
-          }
+            provide: ActivatedRoute,
+            useValue: {
+                snapshot: { paramMap: convertToParamMap({}) },
+                paramMap: of(convertToParamMap({}))
+            }
         },
         {
-          provide: DataStoreService,
-          useValue: {
-            getDataFlowById: () => of({
-              dataFlowId: 1,
-              dataInfo: { dataFormat: 'json', dataSampleRate: 1, dataflowDirection: 'uplink' },
-              dataSourceInfo: {
-                sourceId: 1,
-                sourceLocationInfo: { locationCountry: 'FR', locationQuadkey: 0 },
-                sourceType: 'camera',
-                timeLastUpdate: 0,
-                timeRegistration: 0,
-                timeStratumLevel: 0,
-                timeZone: 0
-              },
-              dataTypeInfo: { dataSubType: 'cits', dataType: 'cits' },
-              licenseInfo: { licenseGeolimit: 'EU', licenseType: 'open' }
-            }),
-            getDeployedInstances: () => of([])
-          }
+            provide: DataStoreService,
+            useValue: {
+                getDataFlowById: () => of({
+                    dataFlowId: 1,
+                    dataInfo: { dataFormat: 'json', dataSampleRate: 1, dataflowDirection: 'uplink' },
+                    dataSourceInfo: {
+                        sourceId: 1,
+                        sourceLocationInfo: { locationCountry: 'FR', locationQuadkey: 0 },
+                        sourceType: 'camera',
+                        timeLastUpdate: 0,
+                        timeRegistration: 0,
+                        timeStratumLevel: 0,
+                        timeZone: 0
+                    },
+                    dataTypeInfo: { dataSubType: 'cits', dataType: 'cits' },
+                    licenseInfo: { licenseGeolimit: 'EU', licenseType: 'open' }
+                }),
+                getDeployedInstances: () => of([])
+            }
         },
         {
-          provide: KeycloakClientAutheService,
-          useValue: {
-            getUserId: () => Promise.resolve('test-user'),
-            getUserName: () => 'test-user'
-          }
+            provide: KeycloakClientAutheService,
+            useValue: {
+                getUserId: () => Promise.resolve('test-user'),
+                getUserName: () => 'test-user'
+            }
         },
         { provide: MatDialog, useValue: { open: () => ({ afterClosed: () => of(null) }) } },
-        { provide: ToastrService, useValue: { success: () => {} } },
-        { provide: BreadcrumbService, useValue: { set: () => {} } }
-      ],
-      schemas: [NO_ERRORS_SCHEMA]
-    }).compileComponents();
+        { provide: ToastrService, useValue: { success: () => { } } },
+        { provide: BreadcrumbService, useValue: { set: () => { } } }
+    ],
+    schemas: [NO_ERRORS_SCHEMA]
+}).compileComponents();
   });
 
   beforeEach(() => {

@@ -14,13 +14,17 @@ import { Reservation } from '@shared/interfaces/reservation';
 import { Sla } from '@shared/interfaces/sla';
 import { BreadcrumbService } from 'xng-breadcrumb';
 import { ToastrService } from 'ngx-toastr';
+import { MatCard, MatCardTitle } from '@angular/material/card';
+import { MatAccordion, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelTitle, MatExpansionPanelDescription } from '@angular/material/expansion';
+import { MatList, MatListItem } from '@angular/material/list';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
-  selector: 'app-dataflow-detail',
-  templateUrl: './dataflow-detail.component.html',
-  styleUrls: ['./dataflow-detail.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-dataflow-detail',
+    templateUrl: './dataflow-detail.component.html',
+    styleUrls: ['./dataflow-detail.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatCard, MatCardTitle, MatAccordion, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelTitle, MatExpansionPanelDescription, MatList, MatListItem, AsyncPipe]
 })
 export class DataflowDetailComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);

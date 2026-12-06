@@ -15,13 +15,19 @@ import { environment } from 'environments/environment';
 import { DialogService } from '@core/services/dialog.service';
 
 import { ToastrService } from 'ngx-toastr';
+import { ScreenLargeDirective } from '../../../directives/screen-large.directive';
+import { MatCard, MatCardHeader, MatCardTitle, MatCardActions } from '@angular/material/card';
+import { NgClass, UpperCasePipe } from '@angular/common';
+import { MatList, MatListItem, MatListItemIcon, MatListItemTitle } from '@angular/material/list';
+import { MatIcon } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
 
 @Component({
     selector: 'app-dataflow',
     templateUrl: './dataflow.component.html',
     styleUrls: ['./dataflow.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ScreenLargeDirective, MatCard, MatCardHeader, MatCardTitle, MatCardActions, NgClass, MatList, MatListItem, MatIcon, MatListItemIcon, MatListItemTitle, MatButton, UpperCasePipe]
 })
 export class DataFlowComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);

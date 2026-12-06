@@ -8,13 +8,19 @@ import { Subscription, Observable, map } from 'rxjs';
 import { DataService } from '../data/data.services';
 import { SubtypeData } from '@shared/interfaces/subtype';
 import { SubtypeCits } from './interfaces/subtype-city';
+import { MatCard, MatCardActions } from '@angular/material/card';
+import { NgClass, AsyncPipe } from '@angular/common';
+import { MatList, MatListItem, MatDivider } from '@angular/material/list';
+import { MatIcon } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
+import { MatTooltip } from '@angular/material/tooltip';
 
 @Component({
     selector: 'app-subtype-cits',
     templateUrl: './subtype-cits.component.html',
     styleUrls: ['./subtype-cits.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatCard, NgClass, MatList, MatListItem, MatIcon, MatDivider, MatCardActions, MatButton, MatTooltip, AsyncPipe]
 })
 export class SubtypeCitsComponent implements OnInit, OnDestroy {
   private readonly destroyRef = inject(DestroyRef);
