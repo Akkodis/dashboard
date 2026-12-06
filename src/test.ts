@@ -1,16 +1,3 @@
-// This file is required by karma.conf.cjs and initializes the Angular testing environment.
-// Spec files are discovered automatically by the @angular/build:karma builder.
-
+// Test setup for the @angular/build:unit-test builder (Vitest).
+// The builder initializes the Angular testing environment automatically.
 import 'zone.js/testing'
-import { getTestBed } from '@angular/core/testing'
-import {
-  BrowserDynamicTestingModule,
-  platformBrowserDynamicTesting
-} from '@angular/platform-browser-dynamic/testing'
-
-// Initialize the Angular testing environment.
-getTestBed().initTestEnvironment(
-  BrowserDynamicTestingModule,
-  platformBrowserDynamicTesting(),
-  { teardown: { destroyAfterEach: true } }
-)
