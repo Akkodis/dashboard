@@ -27,7 +27,7 @@
     "@googlemaps/js-api-loader": "^1.16.10",
     "@ngx-translate/core": "^14.0.0",
     "@ngx-translate/http-loader": "^7.0.0",
-    "@swimlane/ngx-charts": "^23.1.0",
+    "@swimlane/ngx-charts": "^25.0.4",
     "@tailwindcss/postcss": "^4.1.10",
     "angular-confirmation-popover": "^7.0.0",
     "chart.js": "^4.5.1",
