@@ -1,0 +1,31 @@
+@startuml
+title Subscription
+
+actor "Data consumer" as C
+participant "Dashboard" as D
+participant "5GMETA APIs" as A
+
+note over C, A: All requests carry the Keycloak bearer token
+
+C->D: Choose a dataflow using the data catalogue
+C->D: Click on "Subscribe"
+activate D
+D->A: Instance types for the MEC (SLAs)
+A-->D: Available instance types
+D-->C: Show instance types
+C->D: Select an instance type and confirm
+D->A: Create consumer instance (reservation)
+A-->D: Instance created
+D->A: Reserve a topic for the dataflow
+A-->D: Topic name
+D-->C: Subscription confirmed (topic)
+
+group Topic deletion
+C->D: Select a topic to delete and confirm
+D->A: Delete consumer instance
+D->A: Delete topic
+A-->D: Deletion confirmed
+D-->C: Updated subscriptions
+end
+deactivate D
+@enduml

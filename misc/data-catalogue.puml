@@ -1,0 +1,41 @@
+@startuml
+title Data catalogue
+
+actor "Data consumer" as C
+participant "Dashboard" as D
+participant "Keycloak" as K
+participant "5GMETA APIs" as A
+participant "OpenStreetMap" as O
+
+C->D: Open the dashboard
+activate D
+D-->C: Redirect to Keycloak login (SSO)
+C->K: Authenticate on the Keycloak-hosted login page
+K-->D: Access / refresh tokens
+D-->C: Authenticated session
+
+opt login successful
+C->D: Select a tile on the map
+D->O: Request map tiles
+O-->D: Map imagery
+D->A: Datatypes available in the tile (quadkey)
+A-->D: Available datatypes
+D-->C: Show datatypes
+
+C->D: Select a datatype
+D->A: Datatype properties
+A-->D: Available subtypes
+D-->C: Show subtypes
+
+C->D: Select a subtype
+D->A: Dataflows in the tile for this subtype
+A-->D: Available dataflows
+D-->C: Show dataflows
+
+C->D: Select a dataflow
+D->A: Dataflow details
+A-->D: Dataflow metadata
+D-->C: Show dataflow details
+end
+deactivate D
+@enduml

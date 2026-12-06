@@ -1,0 +1,24 @@
+@startuml
+title Monitoring
+
+actor "Data consumer" as C
+participant "Dashboard" as D
+participant "Prometheus" as P
+
+note over C, P: All requests carry the Keycloak bearer token
+
+C->D: Open the monitoring page
+activate D
+D->P: Total consumed volume and cost (instant queries)
+P-->D: Totals
+D-->C: Summary cards and charts
+
+loop Explore consumption
+C->D: Choose a view: Data volume (per topic / total)\nor Cost (daily / accumulated)
+C->D: Select a topic and a time window\n(last 1 / 3 / 7 / 30 days, current month)
+D->P: Range queries for the selection
+P-->D: Time series
+D-->C: Updated charts
+end
+deactivate D
+@enduml

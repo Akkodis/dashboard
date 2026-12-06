@@ -14,19 +14,21 @@ The application is built with **Angular 22** (standalone components, application
 
 ### Identity management
 
-The dashboard relies on the 5GMETA identity module, based on **Keycloak**, to authenticate users. It also uses the user management API to manage user business information.
+Authentication is handled by the 5GMETA identity module based on **Keycloak**: unauthenticated visitors are redirected to the Keycloak-hosted login page (SSO), and every API request then carries a bearer token. The profile page shows the Keycloak account information and lets users manage their business information (address, license preferences) through the user management API.
 
 ### Data catalogue
 
-Explore the dataflows referenced on the platform, geographically via a map and by data type/subtype.
+Explore the dataflows referenced on the platform through an interactive **Leaflet** map (OpenStreetMap tiles) with a quadkey tile grid, then drill down step by step:
 
-Relies on the OpenStreetMap API and the 5GMETA dataflow API.
+**tile → datatype → subtype → dataflow → metadata details**
+
+Relies on the OpenStreetMap API and the 5GMETA dataflow/discovery APIs.
 
 ![Data catalogue](misc/data-catalogue.svg)
 
 ### Subscription
 
-Manage subscriptions to dataflows, deploy consumer instances on MECs, and manage the resulting topics.
+Subscribe to a dataflow directly from the catalogue: choose an **instance type (SLA)** for the target MEC, confirm, and the dashboard creates the consumer instance and reserves the corresponding topic. The subscription management page lists deployed instances and topics, and allows cancelling subscriptions (instance + topic deletion).
 
 Relies on the 5GMETA dataflow API, discovery API and cloudinstance API.
 
@@ -34,11 +36,16 @@ Relies on the 5GMETA dataflow API, discovery API and cloudinstance API.
 
 ### Monitoring
 
-Real-time view of platform usage for the current user: volume and cost of data consumption, per topic and in total.
+Real-time view of the current user's platform usage, rendered with **Chart.js** from **Prometheus** queries:
 
-Relies on the 5GMETA metering features supported by **Prometheus**.
+- summary cards: total consumed volume (MB) and total cost (€)
+- **Data volume** tab: consumption per topic or in total
+- **Cost** tab: daily or accumulated cost
+- topic selector and time windows: last 1 / 3 / 7 / 30 days or the current month
 
 ![Monitoring](misc/monitoring.svg)
+
+*The diagrams are generated from the PlantUML sources in `misc/` — regenerate them with `java -jar plantuml.jar -tsvg misc/*.puml`.*
 
 ## Tech stack
 
