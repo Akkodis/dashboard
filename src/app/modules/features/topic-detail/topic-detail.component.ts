@@ -32,8 +32,8 @@ export class TopicDetailComponent implements OnInit {
     private route: Router) {
   }
 
-  ngOnInit (): void {
-    this.X_userInfo = this.keycloakClientAutheService?.['auth']?.['_userProfile']?.['id'] || '';
+  async ngOnInit (): Promise<void> {
+    this.X_userInfo = await this.keycloakClientAutheService.getUserId();
     this.inputData = this.data;
 
     if (this.inputData.title && this.inputData.title.length > 0) {

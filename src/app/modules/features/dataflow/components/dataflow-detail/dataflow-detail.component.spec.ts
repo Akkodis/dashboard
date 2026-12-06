@@ -49,7 +49,7 @@ describe('DataflowDetailComponent', () => {
         {
           provide: KeycloakClientAutheService,
           useValue: {
-            auth: { _userProfile: { id: 'test-user' } },
+            getUserId: () => Promise.resolve('test-user'),
             getUserName: () => 'test-user'
           }
         },

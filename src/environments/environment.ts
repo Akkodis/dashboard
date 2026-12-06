@@ -6,6 +6,7 @@ export const environment = {
   backendUrl: {
     apiMonitoring: "https://cloudplatform.francecentral.cloudapp.azure.com/grafana/",
     apiDataStore: "https://cloudplatform.francecentral.cloudapp.azure.com/api/v1/",
+    apiPrometheus: "http://52.47.105.88:30090",
     apiMockData: "http://localhost:3000"
   },
   auth: {

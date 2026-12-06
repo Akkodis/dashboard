@@ -57,10 +57,10 @@ export class DataFlowComponent implements OnInit {
   ) {
     this.currentUser = this.keycloakClientAutheService.getUserName();
     this.realsubtypes = [];
-    this.xUserInfo = this.keycloakClientAutheService['auth']['_userProfile']['id'];
   }
 
-  ngOnInit () {
+  async ngOnInit () {
+    this.xUserInfo = await this.keycloakClientAutheService.getUserId();
     // -- update Breadcrumbs
     this.updateBreadcrumbs();
 

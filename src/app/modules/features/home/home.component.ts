@@ -1,11 +1,13 @@
 import { DataService } from './../subtypes/data/data.services';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { NavsearchService } from '@core/components/nav-search/navsearch.service';
+import { KeycloakClientAutheService } from '@core/guards/keycloak-client-auth.service';
 import { QuickAccessItem } from '@shared/interfaces/quick-access-item';
 import { SubtypeData } from '@shared/interfaces/subtype';
 import { FilterPipe } from '@shared/pipes/filter.pipe';
-import { map, Observable, Subscription } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { AppServiceService } from '../profile/appService/app-service.service';
 
 @Component({
@@ -17,8 +19,9 @@ import { AppServiceService } from '../profile/appService/app-service.service';
     standalone: false
 })
 export class HomeComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   quickAccessItems$: Observable<QuickAccessItem[]>;
-  searchSubscription: Subscription;
   selected: number;
   isLoading = false;
   searchText = '';
@@ -26,43 +29,38 @@ export class HomeComponent implements OnInit {
   constructor(private navSearchData: NavsearchService,
     private dataService: DataService,
     private appService: AppServiceService,
-    private router: Router) {
-    // let currentUserId = localStorage.getItem('currentUserId') || '{}';
-    let currentUserId = localStorage.getItem('currentUserId');
-
-    if (!currentUserId) {
-      // Gérer le cas où l'ID n'existe pas
-      this.router.navigate(['/login']); // ou autre traitement logique
-      return;
-    }
-    // check in businessInfoDataBase if currentUserId exist
-    this.appService.getBusinessInfoById(currentUserId).subscribe(data => {
-      if (data == null) {
-        this.router.navigate(['/profile/business-info'])
-      }
-    })
-  }
+    private auth: KeycloakClientAutheService,
+    private router: Router) { }
 
   ngOnInit(): void {
+    // Check whether the user already has business information registered.
+    this.auth.getUserId().then(currentUserId => {
+      if (!currentUserId) {
+        return;
+      }
+      this.appService.getBusinessInfoById(currentUserId)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(data => {
+          if (data == null) {
+            this.router.navigate(['/profile/business-info']);
+          }
+        });
+    });
+
     this.quickAccessItems$ = this.dataService.createDb().pipe(
       map((data: SubtypeData) => {
         return data.quickAccessItems;
       })
     );
 
-    this.searchSubscription = this.navSearchData.currentSearchText.subscribe(
-      searched => {
+    this.navSearchData.currentSearchText
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(searched => {
         this.searchText = searched;
-      }
-    );
+      });
   }
 
   onSelectCard(value: number) {
     this.selected = value;
   }
-
-  ngOnDestroy(): void {
-    this.searchSubscription.unsubscribe();
-  }
-
 }

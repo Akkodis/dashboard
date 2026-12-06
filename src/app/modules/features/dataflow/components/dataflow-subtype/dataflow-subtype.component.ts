@@ -41,7 +41,7 @@ export class DataflowSubtypeComponent implements OnInit, AfterViewChecked {
   hasSubscribed = false;
   chosenInstanceType: string;
   topics: string[];
-  xUserInfo: '';
+  xUserInfo = '';
 
   constructor (
     private router: Router,
@@ -56,14 +56,14 @@ export class DataflowSubtypeComponent implements OnInit, AfterViewChecked {
     private changeDetectorRef: ChangeDetectorRef
   ) {
     this.currentUser = this.keycloakClientAutheService.getUserName();
-    this.xUserInfo = this.keycloakClientAutheService['auth']['_userProfile']['id'];
   }
 
   ngAfterViewChecked (): void {
     this.changeDetectorRef.detectChanges();
   }
 
-  ngOnInit () {
+  async ngOnInit () {
+    this.xUserInfo = await this.keycloakClientAutheService.getUserId();
     // -- update Breadcrumbs
     this.updateBreadcrumbs();
 
@@ -188,7 +188,7 @@ export class DataflowSubtypeComponent implements OnInit, AfterViewChecked {
   }
 
   private reserveTopic (instanceID: string) {
-    this.dataStoreService.reserverTopic(this.tile, this.datatype, this.chosenInstanceType, this.subtype)
+    this.dataStoreService.reserverTopic(this.tile, this.datatype, this.chosenInstanceType, this.xUserInfo, this.subtype)
       .subscribe({
         next: resulat => {},
         error: msg => {

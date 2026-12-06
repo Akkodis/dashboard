@@ -1,12 +1,11 @@
 import { environment } from 'environments/environment';
-import { Reservation } from './../../../../shared/interfaces/reservation';
+import { Reservation } from '@shared/interfaces/reservation';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { dataFlowData } from '../models/dataflow-data.model';
 import { Sla } from '@shared/interfaces/sla';
-import { tap, map } from 'rxjs/operators';
-import { KeycloakClientAutheService } from '@core/guards/keycloak-client-auth.service';
+import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -14,14 +13,23 @@ import { KeycloakClientAutheService } from '@core/guards/keycloak-client-auth.se
 export class DataStoreService {
   private readonly BASE_URL = environment.backendUrl.apiDataStore;
 
-  X_userInfo = '';
-  constructor(private http: HttpClient,
-  ) {
-
-  }
+  constructor(private http: HttpClient) { }
 
   private getBaseUrl(): string {
     return environment.withMockData ? environment.backendUrl.apiMockData : this.BASE_URL;
+  }
+
+  /** HttpHeaders is immutable: always build a new instance instead of mutating. */
+  private userHeaders(userInfo: string): HttpHeaders {
+    return new HttpHeaders({ X_Userinfo: userInfo });
+  }
+
+  private dataflowQueryParams(quadkey: string, dataSubType?: string): HttpParams {
+    let params = new HttpParams().set('quadkey', quadkey);
+    if (dataSubType !== undefined) {
+      params = params.set('dataSubType', dataSubType);
+    }
+    return params;
   }
 
   getTile(): Observable<string[]> {
@@ -31,13 +39,10 @@ export class DataStoreService {
       );
     }
 
-    return this.http.get<string[]>(this.BASE_URL + '/mec/tile');
+    return this.http.get<string[]>(`${this.BASE_URL}/mec/tile`);
   }
 
-  getDataTypesInTile(tile: string): Observable<any> {
-
-    let usedUrl: string;
-
+  getDataTypesInTile(tile: string): Observable<any[]> {
     if (environment.withMockData) {
       // json-server stores datatypes as an array of objects { id: tile, data: [...] }
       // query by id and return the nested 'data' array or an empty array if not found
@@ -46,9 +51,7 @@ export class DataStoreService {
       );
     }
 
-    usedUrl = this.BASE_URL + '/datatypes/' + tile
-    
-    return this.http.get<any>(usedUrl)
+    return this.http.get<any[]>(`${this.BASE_URL}/datatypes/${tile}`);
   }
 
   getDatatypeProperties(dataType: string): Observable<any> {
@@ -58,74 +61,39 @@ export class DataStoreService {
         map(res => res.subtypes)
       );
     }
-    let usedUrl: string;
-    usedUrl = this.BASE_URL + `/datatypes/${dataType}/properties`
-    return this.http.get<any>(usedUrl)
+    return this.http.get<any>(`${this.BASE_URL}/datatypes/${dataType}/properties`);
   }
 
   countDataflows(quadkey: string, dataType: string, dataSubType?: string): Observable<any> {
-    var params;
-
-    if (dataSubType == undefined)
-      params = new HttpParams()
-        .set('quadkey', quadkey)
-
-    else
-      params = new HttpParams()
-        .set('quadkey', quadkey)
-        .set('dataSubType', dataSubType);
-
     if (environment.withMockData) {
       // for the use of mockData
       return this.http.get<any>(`${this.getBaseUrl()}/SubtypeCits`).pipe(
         map(res => res.count)
       );
-    } else {
-    let usedUrl: string;
-    usedUrl = `${this.BASE_URL}/dataflows/${dataType}/query/count`, { params: params }
-
-    return this.http.get(usedUrl)
     }
+
+    const params = this.dataflowQueryParams(quadkey, dataSubType);
+    return this.http.get(`${this.BASE_URL}/dataflows/${dataType}/query/count`, { params });
   }
 
   getDataflowIDs(quadkey: string, dataType: string, dataSubType?: string): Observable<any> {
-
-    var params;
-
-    if (dataSubType == undefined)
-      params = new HttpParams()
-        .set('quadkey', quadkey)
-
-    else
-      params = new HttpParams()
-        .set('quadkey', quadkey)
-        .set('dataSubType', dataSubType);
-
     if (environment.withMockData) {
       // for the use of mockData
       return this.http.get<any>(`${this.getBaseUrl()}/SubtypeCitsquery`).pipe(
-        map(res => res.map(item => item.id))
+        map(res => res.map((item: { id: string }) => item.id))
       );
-    } else {
-    let usedUrl: string;
-    usedUrl = `${this.getBaseUrl()}/dataflows/${dataType}/query`;
-
-    return this.http.get(usedUrl)
     }
 
+    const params = this.dataflowQueryParams(quadkey, dataSubType);
+    return this.http.get(`${this.getBaseUrl()}/dataflows/${dataType}/query`, { params });
   }
 
   getDataFlowById(id: number): Observable<dataFlowData> {
-
     if (environment.withMockData) {
       // for the use of mockData
       return this.http.get<dataFlowData>(`${this.getBaseUrl()}/${id}`);
-    } else {
-    let usedUrl: string;
-    usedUrl = `${this.BASE_URL}/dataflow-api/dataflows/${id}`
-    return this.http.get<dataFlowData>(usedUrl)
     }
-
+    return this.http.get<dataFlowData>(`${this.BASE_URL}/dataflow-api/dataflows/${id}`);
   }
 
   getMec(tile: string): Observable<any> {
@@ -134,9 +102,7 @@ export class DataStoreService {
         map(data => [data]) // Return as array instead of object
       );
     }
-    return this.http.get<any>(
-      `${this.BASE_URL}/mec/tile/${tile}`
-    );
+    return this.http.get<any>(`${this.BASE_URL}/mec/tile/${tile}`);
   }
 
   getInstanceTypes(mecID: string): Observable<Sla[]> {
@@ -149,11 +115,10 @@ export class DataStoreService {
   }
 
   saveReservation(idMec: string, data: any): Observable<Reservation> {
-    const httpHeaders = new HttpHeaders();
-    httpHeaders.append('X_Userinfo', data.X_Userinfo);
-    return this.http.post<any>(
+    return this.http.post<Reservation>(
       `${this.getBaseUrl()}/mecs/${idMec}/instances`,
-      data
+      data,
+      { headers: this.userHeaders(data.X_Userinfo) }
     );
   }
 
@@ -163,30 +128,25 @@ export class DataStoreService {
     );
   }
 
-  deleteTopic(topicName: string, X_userInfo: string): Observable<any> {
-    const httpHeaders = new HttpHeaders();
-    httpHeaders.append('X_Userinfo', X_userInfo);
+  deleteTopic(topicName: string, userInfo: string): Observable<any> {
     return this.http.delete<any>(
-      `${this.getBaseUrl()}/topics/${topicName}`);
+      `${this.getBaseUrl()}/topics/${topicName}`,
+      { headers: this.userHeaders(userInfo) }
+    );
   }
 
   getDeployedInstances(idMec: string): Observable<Reservation[]> {
     if (environment.withMockData) {
       return this.http.get<Array<{ id: string; instances: Reservation[] }>>
-      (`${this.getBaseUrl()}/mecs`,{ params: new HttpParams().set('id', idMec) })
-       .pipe(
-        map(res => (res && res.length) ? res[0].instances : [])
-      );
+        (`${this.getBaseUrl()}/mecs`, { params: new HttpParams().set('id', idMec) })
+        .pipe(
+          map(res => (res && res.length) ? res[0].instances : [])
+        );
     }
-    return this.http.get<Reservation[]>(
-      `${this.BASE_URL}/mecs/${idMec}/instances`
-    );
+    return this.http.get<Reservation[]>(`${this.BASE_URL}/mecs/${idMec}/instances`);
   }
 
-  getTopicByName(topicName: string, X_userInfo: string): Observable<any> {
-    const httpHeaders = new HttpHeaders();
-    httpHeaders.set('X_Userinfo', X_userInfo);
-
+  getTopicByName(topicName: string, userInfo: string): Observable<any> {
     if (environment.withMockData) {
       // json‑server mock backend only exposes a flat array of topic strings so
       // doing a GET /topics/:name returns 404. the topic detail component does
@@ -195,49 +155,31 @@ export class DataStoreService {
       return of({ name: topicName });
     }
 
-    return this.http.get<any>(`${this.getBaseUrl()}/topics/${topicName}`, { headers: httpHeaders });
+    return this.http.get<any>(`${this.getBaseUrl()}/topics/${topicName}`, { headers: this.userHeaders(userInfo) });
   }
-  getAllTopics(X_userInfo: string): Observable<any> {
-    const httpHeaders = new HttpHeaders();
-    httpHeaders.set('X_Userinfo', X_userInfo);
-    return this.http.get<any>(`${this.getBaseUrl()}/topics`, { headers: httpHeaders });
-    //
-    // of(['1111111111111111111', '22222222', '33333333', '44444444']);
+
+  getAllTopics(userInfo: string): Observable<string[]> {
+    return this.http.get<string[]>(`${this.getBaseUrl()}/topics`, { headers: this.userHeaders(userInfo) });
   }
 
   reserverTopic(
     tile: string,
     datatype: string,
     instanceType: string,
-    X_userInfo: string,
+    userInfo: string,
     subtype?: string,
-
   ): Observable<any> {
-    var params;
-
-
-    if (subtype == undefined) {
-
-      params = new HttpParams()
-        .set('instance_type', instanceType)
-        .set('quadkey', tile);
-    } else {
-
-      params = new HttpParams()
-        .set('instance_type', instanceType)
-        .set('quadkey', tile)
-        .set('dataSubType', subtype);
+    let params = new HttpParams()
+      .set('instance_type', instanceType)
+      .set('quadkey', tile);
+    if (subtype !== undefined && subtype !== '') {
+      params = params.set('dataSubType', subtype);
     }
 
-
-
-    const httpHeaders = new HttpHeaders();
-
-    httpHeaders.set('content-type', 'application/json');
-    httpHeaders.set('X_userInfo', X_userInfo);
-
     return this.http.post<any>(
-      `${this.getBaseUrl()}/topics/${datatype}/query`,{}
+      `${this.getBaseUrl()}/topics/${datatype}/query`,
+      {},
+      { params, headers: this.userHeaders(userInfo) }
     );
   }
 }

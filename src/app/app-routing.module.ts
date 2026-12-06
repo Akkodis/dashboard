@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { KeycloakClientAuthGuard } from '@core/guards/keycloak-client-auth.guard';
+import { NotFoundComponent } from '@core/components/not-found/not-found.component';
 
 const routes: Routes = [
   {
@@ -42,11 +43,6 @@ const routes: Routes = [
       ]
     }
   },
-  // {
-  //   path: 'logs',
-  //   loadChildren: () => import('./modules/features/logs/logs.module').then(m => m.LogsModule),
-  //   canActivate: [KeycloakClientAuthGuard]
-  // },
   {
     path: 'monitoring',
     loadChildren: () => import('./modules/features/monitoring/monitoring.module').then(m => m.MonitoringModule),
@@ -87,20 +83,6 @@ const routes: Routes = [
       ]
     }
   },
-  // {
-  //   path: 'news',
-  //   loadChildren: () => import('./modules/features/news/news.module').then(m => m.NewsModule)
-  // },
-  // {
-  //   path: 'serviceapi',
-  //   loadChildren: () => import('./modules/features/serviceapi/serviceapi.module').then(m => m.ServiceapiModule),
-  //   canActivate: [KeycloakClientAuthGuard]
-  // },
-  // {
-  //   path: 'costmanagement',
-  //   loadChildren: () => import('./modules/features/account/account.module').then(m => m.AccountModule),
-  //   canActivate: [KeycloakClientAuthGuard]
-  // },
   {
     path: 'profile',
     loadChildren: () => import('./modules/features/profile/profile.module').then(m => m.ProfileModule),
@@ -116,26 +98,6 @@ const routes: Routes = [
     loadChildren: () => import('./modules/features/subtypes/subtype-app/subtype-app.module').then(m => m.SubtypeAppModule),
     canActivate: [KeycloakClientAuthGuard]
   },
-  // {
-  //   path: 'help',
-  //   loadChildren: () => import('./modules/features/help/help.module').then(m => m.HelpModule),
-  //   canActivate: [KeycloakClientAuthGuard]
-  // },
-  // {
-  //   path: 'favorite',
-  //   loadChildren: () => import('./modules/features/favorite/favorite.module').then(m => m.FavoriteModule),
-  //   canActivate: [KeycloakClientAuthGuard]
-  // },
-  // {
-  //   path: 'map',
-  //   loadChildren: () => import('./modules/features/map/map.module').then(m => m.mapModule),
-  //   canActivate: [KeycloakClientAuthGuard]
-  // },
-  // {
-  //   path: 'information',
-  //   loadChildren: () => import('./modules/features/information/information.module').then(m => m.InformationModule),
-  //   canActivate: [KeycloakClientAuthGuard]
-  // },
   {
     path: 'Subtypeaudio',
     loadChildren: () => import('./modules/features/subtypes/subtype-audio/subtype-audio.module').then(m => m.SubtypeAudioModule),
@@ -209,14 +171,16 @@ const routes: Routes = [
     loadChildren: () => import('./modules/features/topics-list/topics-list.component.module').then(m => m.TopicsListModule),
     canActivate: [KeycloakClientAuthGuard]
   },
-
-  { path: '**', redirectTo: 'home' }
+  {
+    path: '**',
+    component: NotFoundComponent,
+    data: { title: 'not-found', breadcrumb: 'Page not found' }
+  }
 ];
 
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, {
-      useHash: true,
       paramsInheritanceStrategy: 'always',
       canceledNavigationResolution: 'computed',
       urlUpdateStrategy: 'deferred'

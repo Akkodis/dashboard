@@ -54,9 +54,9 @@ export class TopicDialogComponent implements OnInit {
   ) {
   }
 
-  ngOnInit (): void {
-    // extract user ID safely during initialization when auth is ready
-    this.xUserInfo = this.keycloakClientAutheService?.['auth']?.['_userProfile']?.['id'] || '';
+  async ngOnInit (): Promise<void> {
+    // resolve the user id from the cached Keycloak profile
+    this.xUserInfo = await this.keycloakClientAutheService.getUserId();
 
     this.ngxUiLoader.start();
     this.topicData$ = this.dataStoreService.getAllTopics(this.xUserInfo);

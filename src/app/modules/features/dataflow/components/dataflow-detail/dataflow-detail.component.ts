@@ -36,7 +36,7 @@ export class DataflowDetailComponent implements OnInit {
   dataType: string;
   panelOpenState = false;
   isLoading = true;
-  xUserInfo: '';
+  xUserInfo = '';
 
   constructor (
     private activeRoute: ActivatedRoute,
@@ -45,11 +45,10 @@ export class DataflowDetailComponent implements OnInit {
     private dialog: MatDialog,
     private toastr: ToastrService,
     private breadcrumbService: BreadcrumbService
-  ) {
-    this.xUserInfo = this.keycloakClientAutheService['auth']['_userProfile']['id'];
-  }
+  ) { }
 
-  ngOnInit () {
+  async ngOnInit () {
+    this.xUserInfo = await this.keycloakClientAutheService.getUserId();
     // -- update Breadcrumbs
     this.updateBreadcrumbs();
 
@@ -129,8 +128,8 @@ export class DataflowDetailComponent implements OnInit {
     };
     this.dataStoreService
       .saveReservation(this.idMec, data)
-      .subscribe(reservation => {
-        this.reserveTopic(reservation.instance_id);
+      .subscribe(res => {
+        this.reserveTopic(res.instance_id, reservation.type_name);
       });
   }
 
@@ -141,9 +140,9 @@ export class DataflowDetailComponent implements OnInit {
     });
   }
 
-  private reserveTopic (idReservation: string) {
+  private reserveTopic (idReservation: string, instanceType: string) {
     this.dataStoreService
-      .reserverTopic(this.tile, this.dataType, this.xUserInfo, '')
+      .reserverTopic(this.tile, this.dataType, instanceType, this.xUserInfo)
       .subscribe({
         next: resulat => {
         },

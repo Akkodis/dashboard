@@ -65,8 +65,7 @@ export class DatatypeDetailService {
   }
 
   suprimerTopic(idReservation: string, topicName: string): Observable<any> {
-    const httpHeaders = new HttpHeaders();
-    httpHeaders.set('X_Userinfo', idReservation);
+    const httpHeaders = new HttpHeaders({ X_Userinfo: idReservation });
     return this.http.delete<any>(
       `${this.BASE_URL}/dataflow-api/topics/${topicName}`, {
       headers: httpHeaders
@@ -80,8 +79,7 @@ export class DatatypeDetailService {
   }
 
   getAllTopic(idReservation: any): Observable<any> {
-    const httpHeaders = new HttpHeaders();
-    httpHeaders.set('X_Userinfo', idReservation);
+    const httpHeaders = new HttpHeaders({ X_Userinfo: idReservation });
     return this.http.get<any>(`${this.BASE_URL}/dataflow-api/topics`, {
       headers: httpHeaders
     });
@@ -92,19 +90,18 @@ export class DatatypeDetailService {
     datatype: string,
     idReservation: any
   ): Observable<any> {
-    const params = new HttpParams();
-    const httpHeaders = new HttpHeaders();
-    params.set('quadkey', tile);
-    httpHeaders.set('X_Userinfo', idReservation);
-    httpHeaders.set('Content-Type', 'text/plain');
-    httpHeaders.set('Accept', 'text/plain');
+    const params = new HttpParams().set('quadkey', tile);
+    const httpHeaders = new HttpHeaders({
+      X_Userinfo: idReservation,
+      'Content-Type': 'text/plain',
+      Accept: 'text/plain'
+    });
 
     return this.http.post<any>(
       `${this.BASE_URL}/dataflow-api/topics/${datatype}/query`,
+      {},
       {
-        params: params
-      },
-      {
+        params,
         headers: httpHeaders
       }
     );

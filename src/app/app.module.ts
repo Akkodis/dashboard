@@ -1,6 +1,5 @@
 import { APP_INITIALIZER, NgModule } from '@angular/core';
-import { PathLocationStrategy, LocationStrategy } from '@angular/common';
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { provideTranslateService } from '@ngx-translate/core';
@@ -13,10 +12,9 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatTableResponsiveDirective } from './modules/directives/mat-table-responsive.directive';
 import { initializeKeycloak } from '@shared/utility/app.init';
 import { KeycloakService } from 'keycloak-angular';
-import { KeycloakClientAuthInterceptor } from './core/guards/keycloak-client-auth-interceptor.service';
+import { keycloakAuthInterceptor } from './core/guards/keycloak-client-auth-interceptor.service';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { GlobalHttpInterceptorService } from '@core/services/http-error.service';
-import { TopicDetailComponent } from './modules/features/topic-detail/topic-detail.component';
+import { httpErrorInterceptor } from '@core/services/http-error.service';
 import { ToastrModule } from 'ngx-toastr';
 import { NgxUiLoaderConfig, NgxUiLoaderModule, SPINNER } from 'ngx-ui-loader';
 
@@ -46,23 +44,12 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     NgxUiLoaderModule.forRoot(ngxUiLoaderConfig)],
   providers: [
     {
-      provide: HTTP_INTERCEPTORS,
-      useClass: GlobalHttpInterceptorService,
-      multi: true
-    },
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: KeycloakClientAuthInterceptor,
-      multi: true
-    },
-    {
       provide: APP_INITIALIZER,
       useFactory: initializeKeycloak,
       multi: true,
       deps: [KeycloakService]
     },
-    { provide: LocationStrategy, useClass: PathLocationStrategy },
-    provideHttpClient(withXhr(), withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptors([keycloakAuthInterceptor, httpErrorInterceptor])),
     provideTranslateService({
       fallbackLang: 'en',
       loader: provideTranslateHttpLoader({ prefix: './assets/i18n/', suffix: '.json' })
