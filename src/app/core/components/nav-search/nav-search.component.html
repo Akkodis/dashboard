@@ -7,7 +7,7 @@
       <input matInput #searchbar [(ngModel)]="searchText">
     </mat-form-field>
     @if (searchbar.value.length>0) {
-      <button mat-button mat-icon-button (click)="searchCloseOnX()">
+      <button mat-icon-button (click)="searchCloseOnX()">
         <mat-icon>close</mat-icon>
       </button>
     }

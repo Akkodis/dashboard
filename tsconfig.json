@@ -3,13 +3,15 @@
   "compileOnSave": false,
   "compilerOptions": {
     "emitDecoratorMetadata": true,
-    "baseUrl": "src",
     "paths": {
       "@shared/*": [
-        "app/shared/*"
+        "./src/app/shared/*"
       ],
       "@core/*": [
-        "app/core/*"
+        "./src/app/core/*"
+      ],
+      "environments/*": [
+        "./src/environments/*"
       ]
     },
     "outDir": "./dist/out-tsc",
@@ -21,7 +23,6 @@
     "noFallthroughCasesInSwitch": true,
     "sourceMap": true,
     "declaration": false,
-    "downlevelIteration": true,
     "experimentalDecorators": true,
     "moduleResolution": "bundler",
     "importHelpers": true,
