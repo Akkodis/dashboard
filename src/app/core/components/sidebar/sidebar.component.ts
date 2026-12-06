@@ -12,7 +12,7 @@ import { RouteLink } from '@shared/interfaces/route-link';
 export class SidebarComponent implements OnInit {
   @Input() isExpanded: boolean = false;
   @Output() toggleMenu = new EventEmitter();
-  constructor (private navigation: NavigationService) { }
+  constructor (private navigation: NavigationService) { /* DI only */ }
   public routeLinks: RouteLink[] = [
     { link: 'back', name: 'Back', icon: 'arrow_back' },
     { link: 'home', name: 'Home', icon: 'home' },

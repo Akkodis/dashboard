@@ -9,7 +9,7 @@
     </mat-card-header>
     <mat-card-content>
       <div fxLayoutAlign="center center" style="height: 50%; max-height: 80%;">
-        @if ((topicData$ | async)?.length == 0) {
+        @if ((topicData$ | async)?.length === 0) {
           <div>
             <h3 class="titles">
               <mat-card-title class="titles">You have no subscription yet.</mat-card-title>

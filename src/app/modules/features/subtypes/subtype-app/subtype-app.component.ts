@@ -1,5 +1,5 @@
 import { DataService } from './../data/data.services';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import { NavsearchService } from '@core/components/nav-search/navsearch.service';
 import { QuickAccessItem } from '@shared/interfaces/quick-access-item';
 import { SubtypeData } from '@shared/interfaces/subtype';
@@ -13,12 +13,12 @@ import { SubtypeCits } from '../subtype-cits/interfaces/subtype-city';
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class SubtypeAppComponent implements OnInit {
-  quickAccessItems$: Observable<QuickAccessItem[]>;
-  SubtypeCits$: Observable<SubtypeCits[]>;
-  selected: SubtypeCits;
+export class SubtypeAppComponent implements OnInit, OnDestroy {
+  quickAccessItems$!: Observable<QuickAccessItem[]>;
+  SubtypeCits$!: Observable<SubtypeCits[]>;
+  selected!: SubtypeCits;
   searchText = '';
-  searchSubscription: Subscription;
+  searchSubscription!: Subscription;
 
   constructor(
     private navSearchData: NavsearchService,

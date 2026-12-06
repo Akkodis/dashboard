@@ -1,4 +1,4 @@
-/* eslint-disable no-useless-constructor */
+ 
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core'
 
 @Component({

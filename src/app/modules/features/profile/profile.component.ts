@@ -14,8 +14,8 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
     standalone: false
 })
 export class ProfileComponent implements OnInit {
-  @ViewChild('productsForm') from: NgForm;
-  @ViewChild('userForm') form: NgForm;
+  @ViewChild('productsForm') from!: NgForm;
+  @ViewChild('userForm') form!: NgForm;
   isLoggedIn = false;
   firstName = '';
   lastName = '';

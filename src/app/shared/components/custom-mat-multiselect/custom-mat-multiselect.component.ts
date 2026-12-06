@@ -19,31 +19,31 @@ import { MatSelect } from '@angular/material/select';
 })
 export class CustomMatMultiselectComponent extends MatFormFieldControlBase
   implements MatFormFieldControl<Option[]>, ControlValueAccessor, OnInit, OnDestroy, AfterViewInit {
-  @Input() value: Option[] | null;
+  @Input() value!: Option[] | null;
   // @Input() disabled: boolean;
-  @Input() options: Option[];
-  @Input() currentGeoLimitOptionsSelected: Option[];
-  @Input() currentCommercialOptionsSelected: Option[];
-  @Input() selectAll: boolean;
-  @Input() search: boolean;
-  @Input() selectdeselectAllLabel: string;
-  @Input() clearSelectionLabel: string;
+  @Input() options!: Option[];
+  @Input() currentGeoLimitOptionsSelected!: Option[];
+  @Input() currentCommercialOptionsSelected!: Option[];
+  @Input() selectAll!: boolean;
+  @Input() search!: boolean;
+  @Input() selectdeselectAllLabel!: string;
+  @Input() clearSelectionLabel!: string;
 
-  public searchControl: FormControl;
-  public valueControl: FormControl;
-  public isAllSelected: boolean;
-  public filteredOptions: Observable<Option[]>;
-  public allOptions: Option[];
+  public searchControl!: FormControl;
+  public valueControl!: FormControl;
+  public isAllSelected!: boolean;
+  public filteredOptions!: Observable<Option[]>;
+  public allOptions!: Option[];
 
-  public onChange: (options: Option[]) => void;
-  public onTouched: () => void;
+  public onChange!: (options: Option[]) => void;
+  public onTouched!: () => void;
 
   public stateChanges = new Subject<void>();
 
   private isComponentActive = true;
 
-  @ViewChild('selectElement', { static: false }) selectElement: MatSelect;
-  @ViewChild('searchElement', { static: false }) searchElement: HTMLInputElement;
+  @ViewChild('selectElement', { static: false }) selectElement!: MatSelect;
+  @ViewChild('searchElement', { static: false }) searchElement!: HTMLInputElement;
 
   constructor (@Optional() @Self() public ngControl: NgControl) {
     super();
@@ -82,13 +82,13 @@ export class CustomMatMultiselectComponent extends MatFormFieldControlBase
     );
     this.valueControl.valueChanges.pipe(
       takeWhile(() => this.isComponentActive),
-      map(options => options.map(option => {
+      map(options => options.map((option: Option) => {
         return { label: option.label, id: option.id };
       })),
       tap(options => {
         this.stateChanges.next();
         if (this.ngControl) {
-          const updatedOptions = options.filter(o => options.map(v => v.id).includes(o.id));
+          const updatedOptions = options.filter((o: Option) => options.map((v: Option) => v.id).includes(o.id));
           this.onChange(updatedOptions);
           this.onTouched();
         }
@@ -109,7 +109,7 @@ export class CustomMatMultiselectComponent extends MatFormFieldControlBase
   }
 
   public removeOption (optionToRemove: Option): void {
-    this.valueControl.setValue(this.valueControl.value.filter(option => optionToRemove.id !== option.id));
+    this.valueControl.setValue(this.valueControl.value.filter((option: Option) => optionToRemove.id !== option.id));
     this.isAllSelected = false;
   }
 

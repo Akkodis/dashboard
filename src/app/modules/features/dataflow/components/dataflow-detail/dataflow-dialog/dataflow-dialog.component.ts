@@ -14,9 +14,9 @@ import { Reservation } from './../../../../../../shared/interfaces/reservation';
   standalone: false
 })
 export class DataflowDialogComponent implements OnInit {
-  reservationId$: Observable<Reservation>;
-  dataType: string;
-  listSla$: Observable<Sla[]>;
+  reservationId$!: Observable<Reservation>;
+  dataType!: string;
+  listSla$!: Observable<Sla[]>;
 
   constructor (
     public dialogRef: MatDialogRef<DataflowDialogComponent>,

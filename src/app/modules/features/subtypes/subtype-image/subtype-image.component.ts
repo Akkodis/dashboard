@@ -13,7 +13,7 @@ export interface SubtypeImage {
     standalone: false
 })
 export class SubtypeImageComponent implements OnInit {
-  selected: SubtypeImage;
+  selected!: SubtypeImage;
 
   longText = `The Shiba Inu is the smallest of the six original and distinct spitz breeds of dog
   from Japan. A small, agile dog that copes very well with mountainous terrain, the Shiba Inu was

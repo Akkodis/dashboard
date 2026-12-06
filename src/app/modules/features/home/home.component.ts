@@ -21,8 +21,8 @@ import { AppServiceService } from '../profile/appService/app-service.service';
 export class HomeComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
-  quickAccessItems$: Observable<QuickAccessItem[]>;
-  selected: number;
+  quickAccessItems$!: Observable<QuickAccessItem[]>;
+  selected!: number;
   isLoading = false;
   searchText = '';
 

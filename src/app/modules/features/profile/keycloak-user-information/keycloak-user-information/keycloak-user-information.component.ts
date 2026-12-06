@@ -11,10 +11,10 @@ import { Router } from '@angular/router';
     standalone: false
 })
 export class KeycloakUserInformationComponent implements OnInit {
-  @Input() userName: string;
-  @Input() email: string;
-  @Input() firstName: string;
-  @Input() lastName: string;
+  @Input() userName!: string;
+  @Input() email!: string;
+  @Input() firstName!: string;
+  @Input() lastName!: string;
   formGroup!: FormGroup;
 
   hasUnitNumber = false;

@@ -9,7 +9,6 @@ import { SharedModule } from '@shared/shared.module';
 import { BreadcrumbComponent, BreadcrumbItemDirective } from 'xng-breadcrumb';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { MatTableResponsiveDirective } from './modules/directives/mat-table-responsive.directive';
 import { initializeKeycloak } from '@shared/utility/app.init';
 import { KeycloakService } from 'keycloak-angular';
 import { keycloakAuthInterceptor } from './core/guards/keycloak-client-auth-interceptor.service';
@@ -30,7 +29,7 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
 }
 
 @NgModule({
-  declarations: [AppComponent, MatTableResponsiveDirective],
+  declarations: [AppComponent],
   bootstrap: [AppComponent],
   imports: [AppRoutingModule,
     BrowserModule,

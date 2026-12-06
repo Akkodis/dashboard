@@ -31,7 +31,7 @@ export class MatFormFieldControlBase implements OnDestroy {
     this._focused = isFocused;
     this.stateChanges.next();
   }
-  private _focused: boolean;
+  private _focused!: boolean;
 
   // Implements required
   @Input()
@@ -53,7 +53,7 @@ export class MatFormFieldControlBase implements OnDestroy {
     this._placeholder = plh;
     this.stateChanges.next();
   }
-  private _placeholder: string;
+  private _placeholder!: string;
 
   // Implements setDescribedByIds
   @HostBinding('attr.aria-describedby') describedBy = '';

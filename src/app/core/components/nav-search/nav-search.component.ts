@@ -9,7 +9,7 @@ import { NavsearchService } from './navsearch.service';
     standalone: false
 })
 export class NavSearchComponent implements OnInit {
-  @ViewChild('searchbar') searchbar: ElementRef;
+  @ViewChild('searchbar') searchbar!: ElementRef;
   searchText = '';
   toggleSearch: boolean = false;
 

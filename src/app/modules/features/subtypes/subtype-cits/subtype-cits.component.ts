@@ -1,5 +1,5 @@
 import { DataStoreService } from 'app/modules/features/datastore/services/datastore.service';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NavsearchService } from '@core/components/nav-search/navsearch.service';
 import { QuickAccessItem } from '@shared/interfaces/quick-access-item';
@@ -15,13 +15,13 @@ import { SubtypeCits } from './interfaces/subtype-city';
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class SubtypeCitsComponent implements OnInit {
-  quickAccessItems$: Observable<QuickAccessItem[]>;
-  SubtypeCits$: Observable<SubtypeCits[]>;
-  searchSubscription: Subscription;
-  selected: SubtypeCits;
-  tile: string;
-  idMec: string;
+export class SubtypeCitsComponent implements OnInit, OnDestroy {
+  quickAccessItems$!: Observable<QuickAccessItem[]>;
+  SubtypeCits$!: Observable<SubtypeCits[]>;
+  searchSubscription!: Subscription;
+  selected!: SubtypeCits;
+  tile!: string;
+  idMec!: string;
   readonly TYPE = 'cits';
   searchText = '';
 

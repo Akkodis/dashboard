@@ -18,11 +18,11 @@ export interface dataKeywords {
   standalone: false
 })
 export class DatastoreComponent implements OnInit, AfterViewInit {
-  dataTile$: Observable<string[]>;
-  dataTypeFlow$: Observable<any>;
-  selected: number;
-  tileSelected: string;
-  map: L.Map;
+  dataTile$!: Observable<string[]>;
+  dataTypeFlow$!: Observable<any>;
+  selected!: number;
+  tileSelected!: string;
+  map!: L.Map;
 
   constructor (
     private router: Router,
@@ -76,8 +76,6 @@ export class DatastoreComponent implements OnInit, AfterViewInit {
         const rectangle = L.rectangle(bounds, { color: '#6e89c5', weight: 1 }).addTo(this.map);
         rectangle.addTo(this.map);
 
-        const that = this;
-
         // -- define button and action inside leaflet popup
         // -- -- get total datatypes by tile
         // let totalDatatypes = '0';
@@ -90,8 +88,8 @@ export class DatastoreComponent implements OnInit, AfterViewInit {
         button.innerHTML = 'Show data types';
         button.className = 'leafletBtn';
         button.id = 'lfBtn';
-        button.onclick = function () {
-          that.onClickButton(tile);
+        button.onclick = () => {
+          this.onClickButton(tile);
         }
 
         div.appendChild(button);

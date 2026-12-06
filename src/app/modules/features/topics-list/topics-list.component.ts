@@ -12,8 +12,8 @@ import { DataStoreService } from '../datastore/services/datastore.service';
 })
 export class TopicsListComponent implements OnInit {
 
-  hasSubscribed: boolean;
-  instanceTypes: Sla[];
+  hasSubscribed!: boolean;
+  instanceTypes!: Sla[];
 
   constructor(
     private clipboard: Clipboard,

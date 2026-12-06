@@ -1,10 +1,10 @@
-/* eslint-disable accessor-pairs */
+ 
 import { Directive, Input, OnDestroy, TemplateRef, ViewContainerRef } from '@angular/core';
 import { ScreenService } from '@core/services/screen.service';
 import { Subscription } from 'rxjs';
 
 @Directive({
-    selector: '[screenBelowLarge]',
+    selector: '[appScreenBelowLarge]',
     standalone: false
 })
 export class ScreenBelowLargeDirective implements OnDestroy {
@@ -12,7 +12,7 @@ export class ScreenBelowLargeDirective implements OnDestroy {
   private screenSubscription: Subscription;
 
   constructor (private viewContainer: ViewContainerRef,
-    private template: TemplateRef<Object>,
+    private template: TemplateRef<object>,
     private screenService: ScreenService) {
     this.screenSubscription = this.screenService.resize$.subscribe((resized) => {
       this.onResize();

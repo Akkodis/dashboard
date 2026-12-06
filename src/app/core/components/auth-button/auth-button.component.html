@@ -7,8 +7,8 @@ https://auth0.com/blog/complete-guide-to-angular-user-authentication/
     <mat-icon class="text-black opacity-60" >logout</mat-icon> <span class="text-black opacity-60"> {{ 'SIGN_OUT_NAVIGATION_BAR_BUTTON' | translate }} </span>
   </button>
 }
-@if (!(isLoggedIn | async)) {
-  <button mat-menu-item  mat-menu-item (click)="login()">
+@if ((isLoggedIn | async) === false) {
+  <button mat-menu-item (click)="login()">
     <mat-icon class="text-black opacity-60" >login</mat-icon> <span class="text-black opacity-60"> {{ 'SIGN_IN_NAVIGATION_BAR_BUTTON' | translate }} </span>
   </button>
 }

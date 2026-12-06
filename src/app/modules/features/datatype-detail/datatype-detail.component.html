@@ -1,4 +1,4 @@
-<div *screenLarge class="container px-4 py-4">
+<div *appScreenLarge class="container px-4 py-4">
   <!-- Title -->
   <div class="titles mb-4">
     <h1 class="text-2xl font-semibold text-center">Data types</h1>
@@ -24,7 +24,7 @@
         <div class="flex flex-row flex-wrap justify-center items-center gap-[25px]">
           @if ((dataTypes$ | async); as dataFlows) {
             <div>
-              @if (dataFlows.length == 0) {
+              @if (dataFlows.length === 0) {
                 <div>
                   <div>No dataflow in the selected tile.</div>
                 </div>

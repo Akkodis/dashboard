@@ -32,10 +32,10 @@ import { MatButtonModule } from '@angular/material/button';
   ]
 })
 export class TopicDialogComponent implements OnInit {
-  topicData$: Observable<any>;
-  isAllChecked: boolean;
+  topicData$!: Observable<any>;
+  isAllChecked!: boolean;
   @Input() topicDialogInModale = true;
-  topicData: any[];
+  topicData!: any[];
   selectedTopics: any[] = [];
   xUserInfo: string = '';
 

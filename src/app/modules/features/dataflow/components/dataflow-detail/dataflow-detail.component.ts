@@ -22,18 +22,18 @@ import { ToastrService } from 'ngx-toastr';
   standalone: false
 })
 export class DataflowDetailComponent implements OnInit {
-  dataFlow$: Observable<dataFlowData>;
-  reservationId$: Observable<Reservation>;
-  topicName$: Observable<any>;
-  listSla$: Observable<Sla[]>;
-  reservationsData$: Observable<Reservation[]>;
-  topicCount$: Observable<any>;
-  tile: string;
-  idMec: string;
-  dataFlowId: number;
-  topicName: string;
-  selectedId: number;
-  dataType: string;
+  dataFlow$!: Observable<dataFlowData>;
+  reservationId$!: Observable<Reservation>;
+  topicName$!: Observable<any>;
+  listSla$!: Observable<Sla[]>;
+  reservationsData$!: Observable<Reservation[]>;
+  topicCount$!: Observable<any>;
+  tile!: string;
+  idMec!: string;
+  dataFlowId!: number;
+  topicName!: string;
+  selectedId!: number;
+  dataType!: string;
   panelOpenState = false;
   isLoading = true;
   xUserInfo = '';

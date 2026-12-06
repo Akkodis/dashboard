@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, Injector, OnInit, ViewChild, afterNextRender, inject } from '@angular/core';
+import { Component, DestroyRef, ElementRef, Injector, OnInit, ViewChild, afterNextRender, inject, OnDestroy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { DataStoreService } from '../datastore/services/datastore.service';
@@ -30,7 +30,7 @@ const SUBTAB_ACCUMULATED_COST = 1;
     styleUrls: ['./monitoring.component.scss'],
     standalone: false
 })
-export class MonitoringComponent implements OnInit {
+export class MonitoringComponent implements OnInit, OnDestroy {
   @ViewChild('dataVolumeCanvas') dataVolumeCanvas?: ElementRef<HTMLCanvasElement>;
   @ViewChild('dataVolumeTotalCanvas') dataVolumeTotalCanvas?: ElementRef<HTMLCanvasElement>;
   @ViewChild('costCanvas') costCanvas?: ElementRef<HTMLCanvasElement>;

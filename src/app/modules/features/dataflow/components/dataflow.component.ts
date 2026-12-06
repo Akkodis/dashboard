@@ -23,25 +23,25 @@ import { ToastrService } from 'ngx-toastr';
     standalone: false
 })
 export class DataFlowComponent implements OnInit {
-  dataflowIDs$: Observable<number[]>;
-  topicName$: Observable<any>;
-  topicName: string;
-  dataType: string;
-  dataTypeProperties: Observable<any>;
-  subtypes: string[];
+  dataflowIDs$!: Observable<number[]>;
+  topicName$!: Observable<any>;
+  topicName!: string;
+  dataType!: string;
+  dataTypeProperties!: Observable<any>;
+  subtypes!: string[];
   realsubtypes: string[];
-  icon: string;
-  selected: number;
-  tile: string;
-  idMec: string;
-  instanceTypes$: Observable<Sla[]>;
+  icon!: string;
+  selected!: number;
+  tile!: string;
+  idMec!: string;
+  instanceTypes$!: Observable<Sla[]>;
   // reservation$: Observable<Reservation>;
-  deployedInstances$: Observable<Reservation[]>;
+  deployedInstances$!: Observable<Reservation[]>;
   isLoading = true;
   currentUser: string;
   hasSubscribed = false;
-  chosenInstanceType: string;
-  topics: string[];
+  chosenInstanceType!: string;
+  topics!: string[];
   xUserInfo = '';
 
   constructor (
@@ -198,14 +198,12 @@ export class DataFlowComponent implements OnInit {
   }
 
   private deleteTopic (topicName: string, idReservation: string) {
-    for (let topic of this.topics) {
-      this.dataStoreService.deleteTopic(topicName, idReservation).subscribe();
-    }
+    this.dataStoreService.deleteTopic(topicName, idReservation).subscribe();
   }
 
   public reserveSla (reservation: any) {
     this.isLoading = true;
-    let data = {
+    const data = {
       username: this.currentUser,
       datatype: this.dataType,
       instance_type: reservation.type_name

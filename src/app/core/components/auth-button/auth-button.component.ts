@@ -10,7 +10,7 @@ import { KeycloakClientAutheService } from '@core/guards/keycloak-client-auth.se
     standalone: false
 })
 export class AuthButtonComponent implements OnInit {
-  isLoggedIn: Promise<boolean>;
+  isLoggedIn!: Promise<boolean>;
 
   constructor(
     @Inject(DOCUMENT) public document: Document,

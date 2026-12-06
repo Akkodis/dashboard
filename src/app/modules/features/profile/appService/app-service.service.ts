@@ -25,12 +25,12 @@ export class AppServiceService {
     return this.http.delete(this.URL_DB + '/users/' + username);
   }
 
-  addBusinessInfo(data: any): Observable<Object> {
+  addBusinessInfo(data: any): Observable<object> {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
     return this.http.post(`${this.url_businessInfos}/signup`, JSON.stringify(data), { headers: headers });
   }
 
-  getBusinessInfoById(id: String): Observable<Object> {
+  getBusinessInfoById(id: string): Observable<object> {
 
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
     return this.http.get(`${this.url_businessInfos}/${id}`, { headers: headers });

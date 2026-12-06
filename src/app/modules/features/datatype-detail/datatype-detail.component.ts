@@ -20,9 +20,9 @@ export class DatatypeDetailComponent implements OnInit, AfterViewInit {
   showMyContainer: boolean = true;
   // dataTile$: Observable<string[]>;
   // DataType$: Observable<DataType[]>;
-  dataTypes$: Observable<any>;
-  selected: number;
-  tileSelected: string;
+  dataTypes$!: Observable<any>;
+  selected!: number;
+  tileSelected!: string;
   publicationsDisplayedColumns: string[] = ['name', 'subtitle'];
   keywordsDisplayedColumns: string[] = ['name'];
   currentDataTypes: any[] = [];

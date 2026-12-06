@@ -12,8 +12,8 @@ import { SubtypeVideo } from './interfaces/subType-video';
     standalone: false
 })
 export class SubtypeVideoComponent implements OnInit {
-  selected: SubtypeVideo;
-  SubtypeVideos$: Observable<SubtypeVideo[]>;
+  selected!: SubtypeVideo;
+  SubtypeVideos$!: Observable<SubtypeVideo[]>;
 
   longText = `The Shiba Inu is the smallest of the six original and distinct spitz breeds of dog
   from Japan. A small, agile dog that copes very well with mountainous terrain, the Shiba Inu was

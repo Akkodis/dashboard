@@ -22,25 +22,25 @@ import { ToastrService } from 'ngx-toastr';
   standalone: false
 })
 export class DataflowSubtypeComponent implements OnInit, AfterViewChecked {
-  dataflowIDs$: Observable<number[]>;
-  topicName$: Observable<any>;
-  topicName: string;
+  dataflowIDs$!: Observable<number[]>;
+  topicName$!: Observable<any>;
+  topicName!: string;
   // --- route params
-  tile: string;
-  datatype: string;
-  subtype: string;
-  idMec: string;
+  tile!: string;
+  datatype!: string;
+  subtype!: string;
+  idMec!: string;
   //
-  icon: string;
-  selected: number;
-  instanceTypes$: Observable<Sla[]>;
+  icon!: string;
+  selected!: number;
+  instanceTypes$!: Observable<Sla[]>;
   // reservation$: Observable<Reservation>;
-  deployedInstances$: Observable<Reservation[]>;
+  deployedInstances$!: Observable<Reservation[]>;
   isLoading = true;
   currentUser: string;
   hasSubscribed = false;
-  chosenInstanceType: string;
-  topics: string[];
+  chosenInstanceType!: string;
+  topics!: string[];
   xUserInfo = '';
 
   constructor (

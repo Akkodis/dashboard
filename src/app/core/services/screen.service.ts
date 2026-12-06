@@ -17,7 +17,7 @@ export class ScreenService {
         this.screenHeight = window.innerHeight;
         window.addEventListener('resize', (event) => this.onResize(event));
       } catch (e) {
-
+        // window may not be available (e.g. server-side rendering)
       }
     }
 

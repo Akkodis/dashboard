@@ -29,7 +29,7 @@ export class BusinessInformationComponent implements OnInit {
   refCommercialSelectedOption: Option[] = Commercials;
   refGeolimitSelectedOption: Option[] = Geolimits;
 
-  formGroup: FormGroup;
+  formGroup!: FormGroup;
   titleAlert: string = 'This field is required';
   formData: any;
   currentUserId = '';
