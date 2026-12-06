@@ -2,7 +2,6 @@ import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { Router } from '@angular/router';
-import { InputHandler } from 'concurrently';
 
 @Component({
     selector: 'app-keycloak-user-information',

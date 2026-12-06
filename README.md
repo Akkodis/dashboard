@@ -20,7 +20,7 @@ To install Angular on a local system, the following requirements are needed:
 
 Versions used in dev :
 
-!["Angular versions"](miscelania/ng_versions.png)
+!["Angular versions"](misc/ng_versions.png)
 
 ## Features
 
@@ -34,7 +34,7 @@ The main objective of the data catalogue module is to allow the exploration of t
 
 It relies on the OpenStreetMap API and the 5GMETA dataflow API.
 
-!["Data catalogue"](miscelania/data-catalogue.svg)
+!["Data catalogue"](misc/data-catalogue.svg)
 
 ### Subscription
 
@@ -42,7 +42,7 @@ The subscription module groups all the features allowing the management of the s
 
 It relies on the 5GMETA dataflow API, discovery API and cloudinstance API.
 
-!["Subscription"](miscelania/subscription.svg)
+!["Subscription"](misc/subscription.svg)
 
 ### Monitoring
 
@@ -50,7 +50,7 @@ The monitoring module is responsible of the presentation of the real-time data r
 
 It relies on the 5GMETA platform metering features supported by Prometheus.
 
-!["Subscription"](miscelania/monitoring.svg)
+!["Subscription"](misc/monitoring.svg)
 
 ## Local Setup
 
