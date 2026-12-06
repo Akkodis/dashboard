@@ -1,5 +1,5 @@
 import { DataStoreService } from '../datastore/services/datastore.service';
-import { AfterViewInit, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataType } from '@shared/interfaces/DataType';
 import { Observable } from 'rxjs';
@@ -16,7 +16,7 @@ export interface dataKeywords {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class DatatypeDetailComponent implements OnInit, AfterViewInit {
+export class DatatypeDetailComponent implements OnInit {
   showMyContainer: boolean = true;
   // dataTile$: Observable<string[]>;
   // DataType$: Observable<DataType[]>;
@@ -41,12 +41,7 @@ export class DatatypeDetailComponent implements OnInit, AfterViewInit {
     // -- get datatype by tile value
     if (this.currentTile) {
       this.dataTypes$ = this.dataStoreService.getDataTypesInTile(this.currentTile);
-      this.dataTypes$.subscribe(data => {
-      })
     }
-  }
-
-  ngAfterViewInit (): void {
   }
 
   onSelectCard (index: number) {

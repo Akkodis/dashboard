@@ -1,5 +1,6 @@
 import { DataStoreService } from 'app/modules/features/datastore/services/datastore.service';
-import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, OnDestroy, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NavsearchService } from '@core/components/nav-search/navsearch.service';
 import { QuickAccessItem } from '@shared/interfaces/quick-access-item';
@@ -16,6 +17,8 @@ import { SubtypeCits } from './interfaces/subtype-city';
     standalone: false
 })
 export class SubtypeCitsComponent implements OnInit, OnDestroy {
+  private readonly destroyRef = inject(DestroyRef);
+
   quickAccessItems$!: Observable<QuickAccessItem[]>;
   SubtypeCits$!: Observable<SubtypeCits[]>;
   searchSubscription!: Subscription;
@@ -34,7 +37,7 @@ export class SubtypeCitsComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
-    this.activeRoute.queryParams.subscribe((params) => {
+    this.activeRoute.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       this.tile = params.tile;
     });
 

@@ -1,4 +1,5 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable, map, switchMap } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
@@ -23,6 +24,8 @@ import { ToastrService } from 'ngx-toastr';
     standalone: false
 })
 export class DataFlowComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   dataflowIDs$!: Observable<number[]>;
   topicName$!: Observable<any>;
   topicName!: string;
@@ -91,7 +94,7 @@ export class DataFlowComponent implements OnInit {
       })
     );
 
-    this.dataTypeProperties.subscribe(async data => {
+    this.dataTypeProperties.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(async data => {
       if (data?.dataSubType?.length === 0) {
         this.router.navigate(['/dataflow'], {
           queryParams: { subtype: '', datatype: this.dataType, tile: this.tile, idMec: this.idMec }

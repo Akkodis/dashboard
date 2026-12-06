@@ -1,7 +1,8 @@
 import { KeycloakClientAutheService } from '@core/guards/keycloak-client-auth.service';
 import { ActivatedRoute } from '@angular/router';
 import { map, switchMap } from 'rxjs/operators';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 
@@ -22,6 +23,8 @@ import { ToastrService } from 'ngx-toastr';
   standalone: false
 })
 export class DataflowDetailComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   dataFlow$!: Observable<dataFlowData>;
   reservationId$!: Observable<Reservation>;
   topicName$!: Observable<any>;
@@ -63,7 +66,7 @@ export class DataflowDetailComponent implements OnInit {
         return this.dataStoreService.getDataFlowById(this.selectedId);
       })
     );
-    this.dataFlow$.subscribe(data => {
+    this.dataFlow$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
       this.dataFlowId = data.dataFlowId;
     });
   }
