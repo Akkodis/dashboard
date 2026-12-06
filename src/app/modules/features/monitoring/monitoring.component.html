@@ -20,7 +20,7 @@
 
           <div>
             <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center"
-                           (selectedTabChange)="onSelectedDataVolumeSubTabChanged($event)">
+              (selectedTabChange)="onSelectedDataVolumeSubTabChanged($event)">
               <mat-tab [label]="PerTopicChartTextLabel">
                 <div class="chart-container">
                   <div class="flex flex-row justify-center items-center">
@@ -28,26 +28,32 @@
                       <mat-label>Select topic</mat-label>
                       <mat-select [(ngModel)]="selectedTopic" (ngModelChange)="updateTopicConsumedChart(selectedTopic)">
                         <mat-option [value]="allTopicLabel">{{allTopicLabel}}</mat-option>
-                        <mat-option *ngFor="let topic of topics" [value]="topic">
-                          {{ topic }}
-                        </mat-option>
+                        @for (topic of topics; track topic) {
+                          <mat-option [value]="topic">
+                            {{ topic }}
+                          </mat-option>
+                        }
                       </mat-select>
                     </mat-form-field>
                     <mat-form-field>
                       <mat-label>Select Days</mat-label>
                       <mat-select [(ngModel)]="selectedDaysTopic" (ngModelChange)="updateTopicChartTime(selectedDaysTopic)">
-                        <mat-option *ngFor="let days of availableDays" [value]="days.value">
-                          {{ days.label }}
-                        </mat-option>
+                        @for (days of availableDays; track days) {
+                          <mat-option [value]="days.value">
+                            {{ days.label }}
+                          </mat-option>
+                        }
                       </mat-select>
                     </mat-form-field>
                   </div>
-                  <div *ngIf="topics" class="flex flex-row justify-evenly items-center gap-[25px]">
-                    <mat-card class="chartDiv">
-                      <mat-card-title class="center">Volume of consumed data per active topic in MB</mat-card-title>
-                      <canvas #dataVolumeCanvas id="dataVolumeChart"></canvas>
-                    </mat-card>
-                  </div>
+                  @if (topics) {
+                    <div class="flex flex-row justify-evenly items-center gap-[25px]">
+                      <mat-card class="chartDiv">
+                        <mat-card-title class="center">Volume of consumed data per active topic in MB</mat-card-title>
+                        <canvas #dataVolumeCanvas id="dataVolumeChart"></canvas>
+                      </mat-card>
+                    </div>
+                  }
                 </div>
               </mat-tab>
 
@@ -57,9 +63,11 @@
                     <mat-form-field>
                       <mat-label>Select Days</mat-label>
                       <mat-select [(ngModel)]="selectedDaysTotalVolume" (ngModelChange)="updateTotalDataVolumeChart(selectedDaysTotalVolume)">
-                        <mat-option *ngFor="let days of availableDays" [value]="days.value">
-                          {{ days.label }}
-                        </mat-option>
+                        @for (days of availableDays; track days) {
+                          <mat-option [value]="days.value">
+                            {{ days.label }}
+                          </mat-option>
+                        }
                       </mat-select>
                     </mat-form-field>
                   </div>
@@ -99,18 +107,22 @@
                     <mat-form-field>
                       <mat-label>Select period</mat-label>
                       <mat-select [(ngModel)]="selectedDaysTopic" (ngModelChange)="updateDailyCostChartTime(selectedDaysTopic)">
-                        <mat-option *ngFor="let days of availableDays" [value]="days.value">
-                          {{ days.label }}
-                        </mat-option>
+                        @for (days of availableDays; track days) {
+                          <mat-option [value]="days.value">
+                            {{ days.label }}
+                          </mat-option>
+                        }
                       </mat-select>
                     </mat-form-field>
                   </div>
-                  <div *ngIf="topics" class="flex flex-row justify-evenly items-center gap-[25px]">
-                    <mat-card class="chartDiv">
-                      <mat-card-title class="center">Daily cost in €</mat-card-title>
-                      <canvas #costCanvas id="costChart"></canvas>
-                    </mat-card>
-                  </div>
+                  @if (topics) {
+                    <div class="flex flex-row justify-evenly items-center gap-[25px]">
+                      <mat-card class="chartDiv">
+                        <mat-card-title class="center">Daily cost in €</mat-card-title>
+                        <canvas #costCanvas id="costChart"></canvas>
+                      </mat-card>
+                    </div>
+                  }
                 </div>
               </mat-tab>
 
@@ -120,9 +132,11 @@
                     <mat-form-field>
                       <mat-label>Select period</mat-label>
                       <mat-select [(ngModel)]="selectedDaysTotalVolume" (ngModelChange)="updateTotalCostChart(selectedDaysTotalVolume)">
-                        <mat-option *ngFor="let days of availableDays" [value]="days.value">
-                          {{ days.label }}
-                        </mat-option>
+                        @for (days of availableDays; track days) {
+                          <mat-option [value]="days.value">
+                            {{ days.label }}
+                          </mat-option>
+                        }
                       </mat-select>
                     </mat-form-field>
                   </div>

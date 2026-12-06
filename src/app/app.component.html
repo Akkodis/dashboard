@@ -1,14 +1,15 @@
 <div class="container-custom flex flex-col">
-  <div class="container-custom" *ngIf="false; else loaded">
-    <app-loading></app-loading>
-  </div>
-  <ng-template #loaded>
+  @if (false) {
+    <div class="container-custom">
+      <app-loading></app-loading>
+    </div>
+  } @else {
     <app-header (toggleMenu)="toggleMenu()"></app-header>
     <div class="flex-1">
       <app-sidebar (toggleMenu)="toggleMenu()" [isExpanded]="isExpanded"></app-sidebar>
     </div>
     <app-footer class="footer"></app-footer>
-  </ng-template>
+  }
 </div>
 <!-- <ng-confirm></ng-confirm> -->
 <ngx-ui-loader></ngx-ui-loader>

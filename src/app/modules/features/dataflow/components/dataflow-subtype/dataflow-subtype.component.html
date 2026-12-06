@@ -14,42 +14,51 @@
   </div>
 
   <!-- Subscribe All -->
-  <div *ngIf="(dataflowIDs$ | async) as dataFlows">
-    <mat-card style="margin-bottom: 10px;" *ngIf="dataFlows.length != 0">
-      <mat-card-header>
-        <mat-card-title style="margin-top: 11px;">Dataflows</mat-card-title>
-      </mat-card-header>
-
-      <!-- Subtypes -->
-      <div fxLayout="row" fxLayoutAlign="space-around stretch">
-        <div class="data-box" fxFlex="75%">
-          <div *ngIf="(dataflowIDs$ | async) as dataFlows">
-            <div *ngIf="dataFlows.length == 0">
-              <div class="center">No dataflow.</div>
-            </div>
-          </div>
-          <div fxLayout="row wrap" fxLayoutAlign="center center" fxLayoutGap="25px">
-            <div *ngFor="let id of (dataflowIDs$ | async) ; let i = index" class="databox">
-              <div>
-                <mat-card (click)="onSelectCard(id) " [ngClass]="{'card-selected mat-elevation-z4': selected === i} ">
-                  <mat-list>
-                    <mat-list-item>
-                      <mat-icon matListItemIcon>description</mat-icon>
-                      <div matListItemTitle><b>&ensp;ID:</b>&nbsp;</div>
-                      <div matListItemLine>{{id}}</div>
-                    </mat-list-item>
-                  </mat-list>
-                </mat-card>
+  @if ((dataflowIDs$ | async); as dataFlows) {
+    <div>
+      @if (dataFlows.length != 0) {
+        <mat-card style="margin-bottom: 10px;">
+          <mat-card-header>
+            <mat-card-title style="margin-top: 11px;">Dataflows</mat-card-title>
+          </mat-card-header>
+          <!-- Subtypes -->
+          <div fxLayout="row" fxLayoutAlign="space-around stretch">
+            <div class="data-box" fxFlex="75%">
+              @if ((dataflowIDs$ | async); as dataFlows) {
+                <div>
+                  @if (dataFlows.length == 0) {
+                    <div>
+                      <div class="center">No dataflow.</div>
+                    </div>
+                  }
+                </div>
+              }
+              <div fxLayout="row wrap" fxLayoutAlign="center center" fxLayoutGap="25px">
+                @for (id of (dataflowIDs$ | async) ; track id; let i = $index) {
+                  <div class="databox">
+                    <div>
+                      <mat-card (click)="onSelectCard(id) " [ngClass]="{'card-selected mat-elevation-z4': selected === i} ">
+                        <mat-list>
+                          <mat-list-item>
+                            <mat-icon matListItemIcon>description</mat-icon>
+                            <div matListItemTitle><b>&ensp;ID:</b>&nbsp;</div>
+                            <div matListItemLine>{{id}}</div>
+                          </mat-list-item>
+                        </mat-list>
+                      </mat-card>
+                    </div>
+                  </div>
+                }
               </div>
             </div>
           </div>
-        </div>
-      </div>
-      <mat-card-actions class="center">
-        <button class="button-mat-card-actions" mat-raised-button (click)="showTopic()">My subscriptions</button>
-        <button class="button-mat-card-actions" mat-raised-button color="primary" (click)="subscribe()">Subscribe to
-          all</button>
-      </mat-card-actions>
-    </mat-card>
-  </div>
+          <mat-card-actions class="center">
+            <button class="button-mat-card-actions" mat-raised-button (click)="showTopic()">My subscriptions</button>
+            <button class="button-mat-card-actions" mat-raised-button color="primary" (click)="subscribe()">Subscribe to
+            all</button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  }
 </div>

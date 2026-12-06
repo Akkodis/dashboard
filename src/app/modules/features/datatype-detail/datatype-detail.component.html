@@ -22,25 +22,31 @@
     <div class="flex flex-row justify-around items-stretch w-full">
       <div class="data-box basis-[75%]">
         <div class="flex flex-row flex-wrap justify-center items-center gap-[25px]">
-          <div *ngIf="(dataTypes$ | async) as dataFlows">
-            <div *ngIf="dataFlows.length == 0">
-              <div>No dataflow in the selected tile.</div>
+          @if ((dataTypes$ | async); as dataFlows) {
+            <div>
+              @if (dataFlows.length == 0) {
+                <div>
+                  <div>No dataflow in the selected tile.</div>
+                </div>
+              }
             </div>
-          </div>
+          }
 
-          <div *ngFor="let dataType of (dataTypes$ | async); let i = index" class="databox">
-            <div class="flex-auto">
-              <mat-card (click)="onSelectDatatype(i, dataType)"
-                        [ngClass]="{'card-selected mat-elevation-z4': selected === i}">
-                <mat-list>
-                  <mat-list-item>
-                    <mat-icon>folder</mat-icon>
-                    <div matListItemTitle>&ensp;{{ dataType | uppercase }}&nbsp;</div>
-                  </mat-list-item>
-                </mat-list>
-              </mat-card>
+          @for (dataType of (dataTypes$ | async); track dataType; let i = $index) {
+            <div class="databox">
+              <div class="flex-auto">
+                <mat-card (click)="onSelectDatatype(i, dataType)"
+                  [ngClass]="{'card-selected mat-elevation-z4': selected === i}">
+                  <mat-list>
+                    <mat-list-item>
+                      <mat-icon>folder</mat-icon>
+                      <div matListItemTitle>&ensp;{{ dataType | uppercase }}&nbsp;</div>
+                    </mat-list-item>
+                  </mat-list>
+                </mat-card>
+              </div>
             </div>
-          </div>
+          }
 
         </div>
       </div>
