@@ -3,9 +3,7 @@
 @use './app-colors' as *;
 @use './fonts' as *;
 @use './spinners' as *;
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 html,
 body {

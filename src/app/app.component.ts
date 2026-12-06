@@ -18,10 +18,9 @@ export class AppComponent {
     private matIconRegistry: MatIconRegistry,
     private domSanitizer: DomSanitizer
   ) {
-    // Translation config
+    // Translation config (fallback language is set via provideTranslateService)
     this.translateservice.addLangs(this.supportedLanguages)
-    this.translateservice.setDefaultLang('en')
-    const browserlang = this.translateservice.getBrowserLang() ?? ''
+    const browserlang = this.translateservice.getBrowserLang() ?? 'en'
     this.translateservice.use(browserlang)
 
     // custom icons to mat-icon library

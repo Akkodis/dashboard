@@ -1,10 +1,10 @@
 import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { PathLocationStrategy, LocationStrategy } from '@angular/common';
-import { HttpClient, HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { CoreModule } from './core/core.module';
 import { SharedModule } from '@shared/shared.module';
 import { BreadcrumbComponent, BreadcrumbItemDirective } from 'xng-breadcrumb';
@@ -42,15 +42,6 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     BreadcrumbComponent,
     BreadcrumbItemDirective,
     SharedModule,
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: (http: HttpClient) => {
-          return new TranslateHttpLoader(http, './assets/i18n/', '.json');
-        },
-        deps: [HttpClient]
-      }
-    }),
     MatSnackBarModule,
     NgxUiLoaderModule.forRoot(ngxUiLoaderConfig)],
   providers: [
@@ -71,7 +62,11 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
       deps: [KeycloakService]
     },
     { provide: LocationStrategy, useClass: PathLocationStrategy },
-    provideHttpClient(withXhr(), withInterceptorsFromDi())
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
+    provideTranslateService({
+      fallbackLang: 'en',
+      loader: provideTranslateHttpLoader({ prefix: './assets/i18n/', suffix: '.json' })
+    })
   ]
 })
 export class AppModule { }

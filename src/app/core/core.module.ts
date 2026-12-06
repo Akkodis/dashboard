@@ -8,7 +8,7 @@ import { RouterModule } from '@angular/router';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { HeaderComponent } from './components/header/header.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe, TranslateDirective } from '@ngx-translate/core';
 import { NavSearchComponent } from '@core/components';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -31,7 +31,8 @@ import { BreadcrumbComponent, BreadcrumbItemDirective } from 'xng-breadcrumb';
     CommonModule,
     MaterialModule,
     RouterModule,
-    TranslateModule,
+    TranslatePipe,
+    TranslateDirective,
     FormsModule,
     DirectivesModule,
     BreadcrumbComponent,
@@ -45,7 +46,8 @@ import { BreadcrumbComponent, BreadcrumbItemDirective } from 'xng-breadcrumb';
     SidebarComponent,
     HeaderComponent,
     FooterComponent,
-    TranslateModule,
+    TranslatePipe,
+    TranslateDirective,
     NavSearchComponent
   ]
 })
