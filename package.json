@@ -50,7 +50,7 @@
     "zone.js": "~0.16.3"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^22.3.0",
+    "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.2",
     "@angular/localize": "^22.3.2",
@@ -77,7 +77,7 @@
     "karma-coverage": "^2.2.1",
     "karma-jasmine": "^5.1.0",
     "karma-jasmine-html-reporter": "^2.3.0",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.3",
     "tailwindcss": "^4.3.5",
     "typescript": "6.0.3"
   },
